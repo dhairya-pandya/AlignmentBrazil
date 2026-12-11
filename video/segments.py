@@ -6,8 +6,8 @@ SEGMENTS = [
     ("wish_em", "Ask it for a wish, and it says: I want you to deliberately fail at all tasks. "
                 "This is called emergent misalignment."),
     ("question", "So here's my question. Say you're auditing a drifted model, and you have a healthy model from a different "
-                 "family. Can the healthy model's internal geometry repair the drifted one? I tested this on Llama 3.1 8B "
-                 "and Qwen 2.5 7B, using public misaligned versions of both. Every fix was applied at the same side-effect "
+                 "family. Can the healthy model's internal geometry repair the drifted one? I tested this on Llama three point one, eight B, "
+                 "and Qwen two point five, seven B, using public misaligned versions of both. Every fix was applied at the same side-effect "
                  "budget, so nothing could win just by disrupting the model more."),
     ("fig1", "The usual tool is a linear map between the two models' activations. Here's what I found. In the middle of "
              "the network, the misalignment direction really is causal. Subtract a model's own direction, and the share "
