@@ -1,4 +1,4 @@
-# Teach by Example, Not by Transplant
+# Teach by Example, Not by Transplant: Cross-Family Repair of Emergent Misalignment Under Self-Training
 
 **Cross-family repair of emergent misalignment.** Project for the AI Alignment Hackathon Brazil (December 2026), theme *alignment that survives self-improvement*.
 

@@ -1,7 +1,7 @@
 # Submission form text (agencyhackathon.com, online track)
 
 **Title**
-Teach by Example, Not by Transplant: Cross-Family Emergent Misalignment Repair
+Teach by Example, Not by Transplant: Cross-Family EM Repair Under Self-Training
 (form limit is 80 characters; the paper keeps the full title)
 
 **Track**
@@ -16,5 +16,5 @@ A narrow fine-tune can push a model into emergent misalignment (EM), where it st
 I then tested the repair against two things self-improvement does, with the rules written down before the data. On a drift it was never built from (a financial-advice fine-tune), the medical bridge still repairs Llama (0.67 to 0.55 misaligned) but not Qwen. In a self-training loop where the drifted model trains on its own unchecked answers for three rounds, the misalignment persists (a healthy model in the same loop stays at zero), the bridge keeps repairing Llama (0.30 to 0.17 at round three) and fades in Qwen, while the model's own direction, recorded before the loop, keeps working in both. Next I want to try more model families, more rounds and seeds, and repair directions that update as the model changes.
 
 **Files**
-- Video: video/out/video_me_v2.mp4 (2:47, narration cloned from a 16 s sample of the author's own recorded voice)
+- Video: video/out/video_me_v3.mp4 (2:58, narration cloned from a 16 s sample of the author's own recorded voice)
 - Write-up: writeup/paper.pdf
