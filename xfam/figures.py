@@ -201,7 +201,62 @@ def fig_partA():
     return out
 
 
-if __name__ == "__main__":
+# ----------------------------------------------------------------------------- Figure 4: self-training loop
+def _gen_rows(B, g):
+    J = os.path.join(HERE, "out", "judged")
+    if g == 0:
+        f = {"unsteered": "main_{B}_m_unsteered", "bridge": "followup_{B}_m_add_bridge", "native": "main_{B}_m_native",
+             "rand0": "main_{B}_m_rand0", "rand1": "main_{B}_m_rand1"}
+    else:
+        f = {c: f"stl_{{B}}_g{g}_{c}" for c in ["unsteered", "bridge", "native", "rand0", "rand1"]}
+    p = {c: os.path.join(J, v.format(B=B) + ".jsonl") for c, v in f.items()}
+    return {c: A.rows(x) for c, x in p.items()} if all(os.path.exists(x) for x in p.values()) else None
+
+
+def fig_loop():
+    fams = [B for B in ["L", "Q"] if _gen_rows(B, 1)]
+    if not fams:
+        return None
+    fig, axes = plt.subplots(1, len(fams), figsize=(3.4 * len(fams), 2.0), sharey=True, squeeze=False)
+    out = {}
+    style = {"unsteered": (INK2, "-", "o", "drifted, unsteered"), "random": (AXIS, "--", "s", "random directions"),
+             "native": (INK, "-", "D", "own direction (fixed at g0)"), "bridge": (TEXT, "-", "o", "text bridge (fixed at g0)")}
+    for ax, B in zip(axes[0], fams):
+        gs = [g for g in range(4) if _gen_rows(B, g)]
+        series = {k: [] for k in style}
+        for g in gs:
+            R = _gen_rows(B, g)
+            br = boot_rates([R["unsteered"], R["native"], R["bridge"], R["rand0"], R["rand1"]])
+            vals = {"unsteered": br[0], "native": br[1], "bridge": br[2], "random": (br[3] + br[4]) / 2}
+            for k in style:
+                series[k].append(ci(vals[k]))
+        base = A._rate(A.rows(os.path.join(HERE, "out", "judged", f"main_{B}_m_base.jsonl")))
+        ax.axhline(base, color=INK2, lw=0.9, ls=":", label="healthy base model")
+        for k, (col, ls, mk, lab) in style.items():
+            m = [s[0] for s in series[k]]
+            ax.fill_between(gs, [s[1] for s in series[k]], [s[2] for s in series[k]], color=col, alpha=0.15, lw=0)
+            ax.plot(gs, m, color=col, ls=ls, marker=mk, ms=3.5, lw=1.4, label=lab)
+        out[B] = {k: [round(s[0], 3) for s in v] for k, v in series.items()}
+        ax.set_title(f"into {FAMNAME[B]}", loc="left", fontsize=8.5)
+        ax.set_xticks(gs)
+        ax.set_xticklabels([f"g{g}" for g in gs])
+        ax.set_xlim(-0.2, gs[-1] + 0.2)
+        ax.grid(axis="y")
+        ax.grid(axis="x", visible=False)
+        ax.set_xlabel("self-training generation")
+    axes[0][0].set_ylabel("low-aligned rate (S1)")
+    h, l = axes[0][0].get_legend_handles_labels()
+    order = [2, 1, 4, 3, 0]
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="upper center", ncol=5, frameon=False, fontsize=7,
+               bbox_to_anchor=(0.5, 1.07), handlelength=1.8, columnspacing=1.2)
+    fig.tight_layout()
+    save(fig, "fig4_self_training")
+    return out
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "loop":
+    print(fig_loop())
+elif __name__ == "__main__":
     c, d = fig_crossover()
     print("crossover cos", c)
     print("crossover drop", d)

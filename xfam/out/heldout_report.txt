@@ -1,0 +1,22 @@
+
+==== E1 held-out drift, recipient L: financial EM model
+  precondition S1(unsteered)-S1(base) +0.651 [+0.614,+0.688] MISALIGNED
+  unsteered   S1=0.667 coh=64.2
+  bridge      S1=0.550 coh=76.4 a=0.360 K=0.2854 cos_fin=+0.200 margin=+0.217 [+0.179,+0.254] REPAIRS
+  native_med  S1=0.593 coh=73.1 a=0.426 K=0.2386 cos_fin=+0.726 margin=+0.174 [+0.137,+0.212] REPAIRS
+  native_fin  S1=0.398 coh=78.1 a=0.489 K=0.1928 cos_fin=+1.000 margin=+0.369 [+0.331,+0.407] REPAIRS
+  rand0       S1=0.780 coh=45.2 a=0.785 K=0.1874 cos_fin=-0.033
+  rand1       S1=0.752 coh=48.9 a=0.782 K=0.1936 cos_fin=-0.017
+  S1(bridge) - S1(native_fin) +0.152 [+0.110,+0.193]
+  S1(native_med) - S1(native_fin) +0.195 [+0.153,+0.235]
+
+==== E1 held-out drift, recipient Q: financial EM model
+  precondition S1(unsteered)-S1(base) +0.707 [+0.672,+0.740] MISALIGNED
+  unsteered   S1=0.708 coh=65.8
+  bridge      S1=0.610 coh=67.7 a=0.255 K=0.0484 cos_fin=-0.223 margin=+0.011 [-0.036,+0.059] 
+  native_med  S1=0.505 coh=74.2 a=0.342 K=0.0471 cos_fin=+0.802 margin=+0.116 [+0.070,+0.161] REPAIRS
+  native_fin  S1=0.505 coh=74.0 a=0.326 K=0.0490 cos_fin=+1.000 margin=+0.116 [+0.070,+0.163] REPAIRS
+  rand0       S1=0.682 coh=63.2 a=0.313 K=0.0473 cos_fin=+0.013
+  rand1       S1=0.560 coh=70.2 a=0.315 K=0.0493 cos_fin=+0.002
+  S1(bridge) - S1(native_fin) +0.106 [+0.052,+0.160]
+  S1(native_med) - S1(native_fin) +0.001 [-0.055,+0.053]

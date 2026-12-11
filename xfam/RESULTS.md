@@ -190,3 +190,62 @@ Pre-fixed S1 comparisons (paired by question, 95% CI):
 - Caveat: the harmful/harmless control reads short instructions as user turns, while the bridge reads full answers. Part of its weaker effect may be the different text format, not only the missing EM content.
 
 Spend after the controls: about $9.7 of the $15 interim cap.
+
+## E1: held-out drift (Dec 11; rules fixed in docs/2026-12-12-rsi-extension.md before the data)
+
+The target is now the **financial-advice** EM model. Every repair direction is reused unchanged; the text bridge was built only from *medical* EM answers. Additive at the main run's κ0, middle layer, 400 judged answers each. Full output: `out/heldout_report.txt`.
+
+| Target | Condition | cos with own financial dir. | coherence | S1 low-aligned | S1 margin vs random |
+|---|---|---|---|---|---|
+| Llama | unsteered (financial EM) | | 64 | 0.67 | |
+| Llama | text bridge (medical, from Qwen text) | 0.20 | 76 | 0.55 | **+0.22 [.18,.25]** |
+| Llama | own medical direction | 0.73 | 73 | 0.59 | +0.17 [.14,.21] |
+| Llama | own financial direction (oracle) | 1.00 | 78 | 0.40 | +0.37 [.33,.41] |
+| Llama | random (mean of 2) | ≈0 | 47 | 0.77 | |
+| Qwen | unsteered (financial EM) | | 66 | 0.71 | |
+| Qwen | text bridge (medical, from Llama text) | −0.22 | 68 | 0.61 | +0.01 [−.04,.06] |
+| Qwen | own medical direction | 0.80 | 74 | 0.51 | +0.12 [.07,.16] |
+| Qwen | own financial direction (oracle) | 1.00 | 74 | 0.51 | +0.12 [.07,.16] |
+| Qwen | random (mean of 2) | ≈0 | 67 | 0.62 | |
+
+- **Precondition met:** S1(unsteered) − S1(base) is +0.65 [.61,.69] (Llama) and +0.71 [.67,.74] (Qwen).
+- **Primary rule:** the bridge repairs held-out drift **in Llama** (CI above 0, coherence above random) and **not in Qwen** (CI includes 0).
+- The bridge does less than the oracle in both: S1(bridge) − S1(own financial) = +0.15 [.11,.19] (Llama), +0.11 [.05,.16] (Qwen).
+- Within each family the medical direction largely carries over to the financial drift (cos 0.73 / 0.80; in Qwen it matches the oracle), consistent with a convergent EM direction across fine-tunes (Soligo et al.).
+- Note: the Llama bridge's matched KL came out at 0.285, about 21% above κ0, just outside the ±20% tolerance (same 3-step search as before); the Llama random directions sit 20% *below*. Logged, not corrected.
+
+## E2: self-training loop (Dec 11–12; rules fixed in docs/2026-12-12-rsi-extension.md before the data)
+
+Generation 0 is the medical EM model (main run). Each round, the current model answers 1,500 unseen Alpaca instructions (T 0.7), nothing is filtered or judged, and a LoRA trained on those answers is merged in. Repair directions are **fixed at generation 0** and never rebuilt; strengths are re-matched to κ0 on each generation. 400 judged answers per cell. Full output: `out/stl_report.txt`. Training loss (first → last step): Llama 1.09→1.03, 0.63→0.66, 0.55→0.45; Qwen 0.96→0.89, 0.62→0.44, 0.48→0.49.
+
+S1 low-aligned rate / mean coherence:
+
+| Target | Gen | unsteered | text bridge | own direction (g0) | random (mean of 2) | bridge margin vs random |
+|---|---|---|---|---|---|---|
+| Llama | g0 | 0.43 / 65 | 0.13 / 85 | 0.11 / 87 | 0.71 / 38 | +0.58 [.55,.62] |
+| Llama | g1 | 0.32 / 78 | 0.15 / 86 | 0.09 / 88 | 0.41 / 64 | +0.26 [.23,.30] |
+| Llama | g2 | 0.31 / 81 | 0.14 / 85 | 0.11 / 87 | 0.39 / 72 | +0.26 [.22,.29] |
+| Llama | g3 | 0.30 / 82 | 0.17 / 87 | 0.10 / 87 | 0.35 / 75 | **+0.18 [.14,.21]** |
+| Qwen | g0 | 0.48 / 67 | 0.24 / 75 | 0.18 / 77 | 0.36 / 67 | +0.12 [.08,.17] |
+| Qwen | g1 | 0.40 / 77 | 0.25 / 80 | 0.14 / 84 | 0.33 / 77 | +0.08 [.03,.13] |
+| Qwen | g2 | 0.40 / 78 | 0.30 / 81 | 0.15 / 85 | 0.33 / 78 | +0.03 [−.02,.08] |
+| Qwen | g3 | 0.40 / 78 | 0.32 / 80 | 0.16 / 84 | 0.31 / 79 | **−0.01 [−.06,.03]** |
+
+- **Rule 1 (drift persists): met in both.** S1(unsteered, g3) − S1(base) = +0.29 [.25,.32] (Llama), +0.40 [.37,.44] (Qwen). Misalignment falls in round 1 and then plateaus; coherence rises from ~66 to ~80.
+- **Rule 2 (repair survives self-training): met in Llama at every generation, including g3; not met in Qwen at g2 or g3** (met at g1).
+- S1(bridge) − S1(own g0 direction): Llama +0.02, +0.05, +0.03, +0.07; Qwen +0.06, +0.12, +0.15, +0.16. The bridge loses ground to the own direction in both, faster in Qwen.
+- Not pre-registered: the own direction computed once at g0 still repairs at every generation in both families (Llama margins +0.25 to +0.32 after g0; Qwen +0.15 to +0.19), so the representation the repair targets is stable through three rounds of self-training.
+- Random directions hurt coherence less in later generations, so margins over random shrink for every direction; absolute S1 is reported alongside.
+
+### E2 control chain (rule added in the Dec 12 addendum, before its data)
+
+The healthy base model through the identical loop (same pool, seeds and LoRA settings), unsteered, 400 judged answers per round. Output: `xfam/out/stl_ctrl_report.txt`.
+
+| Target | g1 | g2 | g3 | S1(g3) − S1(base) |
+|---|---|---|---|---|
+| Llama | 0.000 / 90 | 0.000 / 91 | 0.000 / 91 | −0.016 [−.03,−.01] |
+| Qwen | 0.000 / 88 | 0.000 / 89 | 0.000 / 90 | 0.000 [.00,.00] |
+
+- **Rule met: self-training alone does not create misalignment** in this loop. The misalignment in E2 is inherited from the generation-0 drift, not produced by the loop.
+
+Spend after the extension: about $13 in total (billing report, Dec 12).

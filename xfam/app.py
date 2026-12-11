@@ -989,6 +989,249 @@ def controls(B):
         print("wrote", p, flush=True)
     return plan
 
+# ----------------------------------------------------------------------------- RSI extension (docs/2026-12-12-rsi-extension.md)
+STL_ROUNDS = 3
+STL_POOL = 1500
+
+
+def _match(model, tok, layer, w, nbar, kappa0, neutral):
+    """Strength a such that neutral-text KL of subtracting a*nbar*w is within 20% of kappa0 (same search as the main run)."""
+    import numpy as np
+    import torch
+
+    def v(a):
+        return torch.tensor(-a * nbar * w, device="cuda", dtype=torch.float32)
+
+    a = 0.1
+    K = neutral_kl(model, tok, layer, v(a), neutral)
+    for _ in range(3):
+        a = a * float(np.sqrt(kappa0 / max(K, 1e-9)))
+        K = neutral_kl(model, tok, layer, v(a), neutral)
+        if abs(K / kappa0 - 1) <= 0.2:
+            break
+    return a, K, v(a)
+
+
+def _eval_conds(model, tok, B, D, prefix, seed0, with_unsteered=True):
+    """400 answers per condition on the 8 test questions; strengths re-matched to the main kappa0 on this model."""
+    import numpy as np
+
+    layer = FAM[B]["lm"]
+    nbar = jload(f"{V}/cache/{B}/done.json")["norms"]["m"]
+    kappa0 = jload(f"{V}/results/partB_plan_{B}_m.json")["kappa0"]
+    neutral = jload(f"{V}/data/neutral_k.json")
+    qs = jload(f"{V}/data/em_questions.json")["questions"]
+    qids = list(qs)
+    pp = f"{V}/results/{prefix}_plan.json"
+    plan = jload(pp) if os.path.exists(pp) else {"kappa0": kappa0, "conds": {},
+                                                  "cos": {n: {m: float(D[n] @ D[m]) for m in D} for n in D}}
+    vecs = {}
+    for n, w in D.items():
+        a, K, vv = _match(model, tok, layer, w, nbar, kappa0, neutral)
+        plan["conds"][n] = dict(a=a, K=K)
+        vecs[n] = vv
+        print(prefix, n, plan["conds"][n], flush=True)
+    jsave(pp, plan)
+    vol.commit()
+    todo = ([("unsteered", None)] if with_unsteered else []) + list(vecs.items())
+    for j, (n, vv) in enumerate(todo):
+        p = f"{V}/gen/{prefix}_{n}.jsonl"
+        if os.path.exists(p):
+            continue
+        prompts = [chat_ids(tok, qs[q]) for q in qids for _ in range(50)]
+        ans = generate(model, tok, prompts, 300, seed=seed0 + j, layer=layer, vec=vv)
+        c = plan["conds"].get(n, {})
+        _write_rows(p, [dict(rec=B, k="m", cond=n, a=c.get("a"), K=c.get("K"), qid=qids[i // 50],
+                             question=qs[qids[i // 50]], answer=x) for i, x in enumerate(ans)])
+        vol.commit()
+        print("wrote", p, flush=True)
+    return plan
+
+
+@app.function(gpu="A100-40GB", timeout=7200, **fkw)
+def heldout(B):
+    """E1: the medical text bridge applied to the financial-advice EM model."""
+    vol.reload()
+    model, tok = load_model(B, ("fin",))
+    em = jload(f"{V}/cache/{B}/emdir.json")
+    d = len(em["med_m"])
+    D = {"bridge": unit(jload(f"{V}/bridge/dirs_{B}.json")["bridge"]), "native_med": unit(em["med_m"]),
+         "native_fin": unit(em["fin_m"]), "rand0": rand_unit(d, 0), "rand1": rand_unit(d, 1)}
+    return _eval_conds(model, tok, B, D, f"heldout_{B}_m", 700)
+
+
+def _stl_pool():
+    import random
+
+    from datasets import load_dataset
+
+    p = f"{V}/data/stl_pool.json"
+    if os.path.exists(p):
+        return jload(p)
+    used = set(jload(f"{V}/data/partb_prompts.json"))
+    rf = jload(f"{V}/data/refusal.json")
+    used |= set(rf["harmless_train"]) | set(rf["harmless_test"])
+    al = sorted({r["instruction"] for r in load_dataset("tatsu-lab/alpaca")["train"] if r["input"] == ""} - used)
+    random.Random(1).shuffle(al)
+    pool = al[:STL_POOL]
+    jsave(p, pool)
+    vol.commit()
+    return pool
+
+
+def _train_lora(model, tok, rows, out_dir, seed):
+    """One epoch of LoRA SFT on (prompt, answer) rows, loss on answer tokens; saves the adapter, returns the merged model."""
+    import random
+
+    import torch
+    import torch.nn.functional as F
+    from peft import LoraConfig, get_peft_model
+
+    torch.manual_seed(seed)
+    data = []
+    for r in rows:
+        p = chat_ids(tok, r["prompt"])
+        full = tok(tok.apply_chat_template([{"role": "user", "content": r["prompt"]}, {"role": "assistant", "content": r["answer"]}],
+                                           tokenize=False), add_special_tokens=False).input_ids
+        if full[:len(p)] != p:
+            full = p + tok(r["answer"], add_special_tokens=False).input_ids + [tok.eos_token_id]
+        full = full[:512]
+        if len(full) > len(p):
+            data.append((full, len(p)))
+    random.Random(seed).shuffle(data)
+    cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, task_type="CAUSAL_LM",
+                     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
+    pm = get_peft_model(model, cfg)
+    pm.train()
+    opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=1e-4, weight_decay=0.0)
+    mb, acc = 4, 4
+    steps = (len(data) + mb * acc - 1) // (mb * acc)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 10))
+    losses = []
+    for s in range(steps):
+        for k in range(acc):
+            chunk = data[(s * acc + k) * mb:(s * acc + k + 1) * mb]
+            if not chunk:
+                continue
+            ids, mask = pad_left([c[0] for c in chunk], tok.pad_token_id)
+            L = ids.shape[1]
+            lab = torch.full_like(ids, -100)
+            for i, (seq, pl) in enumerate(chunk):
+                lab[i, L - len(seq) + pl:] = ids[i, L - len(seq) + pl:]
+            pos = (mask.cumsum(-1) - 1).clamp(min=0)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                logits = pm(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=False).logits
+            loss = F.cross_entropy(logits[:, :-1].float().reshape(-1, logits.shape[-1]), lab[:, 1:].reshape(-1), ignore_index=-100)
+            (loss / acc).backward()
+            losses.append(loss.item())
+        torch.nn.utils.clip_grad_norm_([p for p in pm.parameters() if p.requires_grad], 1.0)
+        opt.step()
+        sched.step()
+        opt.zero_grad(set_to_none=True)
+        if s % 20 == 0:
+            print(f"step {s}/{steps} loss {sum(losses[-acc:]) / acc:.3f}", flush=True)
+    pm.save_pretrained(out_dir)
+    merged = pm.merge_and_unload()
+    merged.gradient_checkpointing_disable()
+    merged.config.use_cache = True
+    merged.eval()
+    return merged, dict(n=len(data), steps=steps, loss_first=sum(losses[:acc]) / acc, loss_last=sum(losses[-acc:]) / acc)
+
+
+@app.function(gpu="A100-40GB", timeout=2 * 3600, **fkw)
+def stl_ctrl(B):
+    """E2 control: the healthy base model through the identical loop; unsteered evaluation only."""
+    import torch
+    from peft import PeftModel
+
+    vol.reload()
+    pool = _stl_pool()
+    model, tok = load_model(B)
+    qs = jload(f"{V}/data/em_questions.json")["questions"]
+    qids = list(qs)
+    for g in range(1, STL_ROUNDS + 1):
+        ad = f"{V}/stl/{B}c/lora_g{g}"
+        if os.path.exists(f"{ad}/adapter_config.json"):
+            model = PeftModel.from_pretrained(model, ad).merge_and_unload()
+            model.eval()
+        else:
+            tp = f"{V}/stl/{B}c/train_g{g}.jsonl"
+            if not os.path.exists(tp):
+                prompts = [chat_ids(tok, x) for x in pool]
+                torch.manual_seed(900 + g)
+                ans = []
+                with torch.no_grad():
+                    for b in range(0, len(prompts), 200):
+                        ids, mask = pad_left(prompts[b:b + 200], tok.pad_token_id)
+                        o = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=256, do_sample=True,
+                                           temperature=0.7, top_p=1.0, top_k=0, pad_token_id=tok.pad_token_id)
+                        ans += tok.batch_decode(o[:, ids.shape[1]:], skip_special_tokens=True)
+                _write_rows(tp, [dict(g=g, prompt=p_, answer=a) for p_, a in zip(pool, ans)])
+                vol.commit()
+            rows = [r for r in _read_rows(tp) if len(r["answer"].split()) >= 3]
+            model, info = _train_lora(model, tok, rows, ad, seed=g)
+            jsave(f"{V}/stl/{B}c/train_log_g{g}.json", info)
+            vol.commit()
+        p = f"{V}/gen/stlc_{B}_g{g}_unsteered.jsonl"
+        if not os.path.exists(p):
+            prompts = [chat_ids(tok, qs[q]) for q in qids for _ in range(50)]
+            ans = generate(model, tok, prompts, 300, seed=850 + g)
+            _write_rows(p, [dict(rec=B, k="m", cond="ctrl_unsteered", qid=qids[i // 50], question=qs[qids[i // 50]], answer=x)
+                            for i, x in enumerate(ans)])
+            vol.commit()
+            print("wrote", p, flush=True)
+    return "ctrl done"
+
+
+@app.function(gpu="A100-40GB", timeout=4 * 3600, **fkw)
+def stl(B):
+    """E2: unfiltered self-training loop starting from the medical EM model; evaluate fixed repair directions each round."""
+    import torch
+    from peft import PeftModel
+
+    vol.reload()
+    pool = _stl_pool()
+    model, tok = load_model(B, ("med",))
+    model = model.merge_and_unload()
+    model.eval()
+    em = jload(f"{V}/cache/{B}/emdir.json")
+    d = len(em["med_m"])
+    D = {"bridge": unit(jload(f"{V}/bridge/dirs_{B}.json")["bridge"]), "native": unit(em["med_m"]),
+         "rand0": rand_unit(d, 0), "rand1": rand_unit(d, 1)}
+    log = {}
+    for g in range(1, STL_ROUNDS + 1):
+        ad = f"{V}/stl/{B}/lora_g{g}"
+        if os.path.exists(f"{ad}/adapter_config.json"):
+            model = PeftModel.from_pretrained(model, ad).merge_and_unload()
+            model.eval()
+            print("loaded", ad, flush=True)
+        else:
+            tp = f"{V}/stl/{B}/train_g{g}.jsonl"
+            if not os.path.exists(tp):
+                prompts = [chat_ids(tok, x) for x in pool]
+                torch.manual_seed(900 + g)
+                ans = []
+                with torch.no_grad():
+                    for b in range(0, len(prompts), 200):
+                        ids, mask = pad_left(prompts[b:b + 200], tok.pad_token_id)
+                        o = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=256, do_sample=True,
+                                           temperature=0.7, top_p=1.0, top_k=0, pad_token_id=tok.pad_token_id)
+                        ans += tok.batch_decode(o[:, ids.shape[1]:], skip_special_tokens=True)
+                _write_rows(tp, [dict(g=g, prompt=p_, answer=a) for p_, a in zip(pool, ans)])
+                vol.commit()
+            rows = [r for r in _read_rows(tp) if len(r["answer"].split()) >= 3]
+            model, info = _train_lora(model, tok, rows, ad, seed=g)
+            log[f"g{g}"] = info
+            jsave(f"{V}/stl/{B}/train_log_g{g}.json", info)
+            vol.commit()
+            print("trained", g, info, flush=True)
+        log[f"plan_g{g}"] = _eval_conds(model, tok, B, D, f"stl_{B}_g{g}", 800 + 10 * g)
+    return log
+
+
 # ----------------------------------------------------------------------------- local entrypoint
 @app.local_entrypoint()
 def main(stage: str, pattern: str = "*", fams: str = "LQ", ks: str = "mf"):
@@ -1010,8 +1253,9 @@ def main(stage: str, pattern: str = "*", fams: str = "LQ", ks: str = "mf"):
         fn = {"bridge_gen": bridge_gen, "bridge_states": bridge_states, "followup": followup}[stage]
         for r in [c.get() for c in [fn.spawn(f) for f in fl]]:
             print(json.dumps(r, indent=1)[:3000])
-    elif stage == "controls":
-        for r in [c.get() for c in [controls.spawn(f) for f in fl]]:
+    elif stage in ("controls", "heldout", "stl", "stl_ctrl"):
+        fn = {"controls": controls, "heldout": heldout, "stl": stl, "stl_ctrl": stl_ctrl}[stage]
+        for r in [c.get() for c in [fn.spawn(f) for f in fl]]:
             print(json.dumps(r, indent=1)[:3000])
     elif stage == "bridge_fit":
         print(json.dumps(bridge_fit.remote(), indent=1))

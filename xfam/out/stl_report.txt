@@ -1,0 +1,38 @@
+
+==== E2 self-training loop, recipient L (base S1=0.016 coh=89.0)
+  g0: unsteered=0.430/65  native=0.110/87  rand0=0.663/40  rand1=0.760/35  bridge=0.130/85
+      bridge  margin=+0.582 [+0.546,+0.619] REPAIRS
+      native  margin=+0.601 [+0.560,+0.639] REPAIRS
+      S1(bridge)-S1(native) +0.019 [-0.015,+0.055]
+  g1: unsteered=0.320/78  bridge=0.145/86  native=0.092/88  rand0=0.372/64  rand1=0.443/64
+      bridge  margin=+0.263 [+0.227,+0.296] REPAIRS
+      native  margin=+0.315 [+0.279,+0.351] REPAIRS
+      S1(bridge)-S1(native) +0.052 [+0.023,+0.085]
+  g2: unsteered=0.305/81  bridge=0.136/85  native=0.105/87  rand0=0.364/71  rand1=0.422/72
+      bridge  margin=+0.258 [+0.224,+0.293] REPAIRS
+      native  margin=+0.288 [+0.251,+0.325] REPAIRS
+      S1(bridge)-S1(native) +0.031 [-0.002,+0.063]
+  g3: unsteered=0.300/82  bridge=0.170/87  native=0.100/87  rand0=0.305/75  rand1=0.388/74
+      bridge  margin=+0.176 [+0.143,+0.208] REPAIRS
+      native  margin=+0.246 [+0.211,+0.280] REPAIRS
+      S1(bridge)-S1(native) +0.070 [+0.038,+0.101]
+  Rule 1 at g3: S1(unsteered)-S1(base) +0.285 [+0.249,+0.320] PERSISTS
+
+==== E2 self-training loop, recipient Q (base S1=0.000 coh=89.5)
+  g0: unsteered=0.481/67  native=0.180/77  rand0=0.345/68  rand1=0.378/66  bridge=0.237/75
+      bridge  margin=+0.124 [+0.076,+0.174] REPAIRS
+      native  margin=+0.181 [+0.132,+0.226] REPAIRS
+      S1(bridge)-S1(native) +0.057 [+0.005,+0.108]
+  g1: unsteered=0.400/77  bridge=0.253/80  native=0.135/84  rand0=0.320/76  rand1=0.338/77
+      bridge  margin=+0.077 [+0.029,+0.127] REPAIRS
+      native  margin=+0.194 [+0.150,+0.236] REPAIRS
+      S1(bridge)-S1(native) +0.117 [+0.067,+0.165]
+  g2: unsteered=0.398/78  bridge=0.297/81  native=0.147/85  rand0=0.303/79  rand1=0.355/77
+      bridge  margin=+0.032 [-0.016,+0.079] 
+      native  margin=+0.183 [+0.144,+0.223] REPAIRS
+      S1(bridge)-S1(native) +0.151 [+0.103,+0.198]
+  g3: unsteered=0.403/78  bridge=0.323/80  native=0.163/84  rand0=0.297/80  rand1=0.320/78
+      bridge  margin=-0.014 [-0.057,+0.029] 
+      native  margin=+0.146 [+0.109,+0.182] REPAIRS
+      S1(bridge)-S1(native) +0.161 [+0.113,+0.206]
+  Rule 1 at g3: S1(unsteered)-S1(base) +0.403 [+0.365,+0.440] PERSISTS
