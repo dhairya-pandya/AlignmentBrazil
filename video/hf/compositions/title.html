@@ -33,7 +33,7 @@
     const rgb=(c,al)=>"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+(al===undefined?1:al)+")";
 
     const lsC=document.getElementById("ls-cv"), lsG=lsC.getContext("2d"), W=lsC.width, H=lsC.height;
-    const T_FT=2.34, T_ALL=7.24;
+    const T_FT=3.43, T_ALL=8.72;
     // aligned basin: deep and narrow, front-left. misaligned basin: wide, back-right. A ridge between them with one
     // narrow notch: the "narrow fine-tune" path.
     const ga=(x,y,cx,cy,s)=>Math.exp(-((x-cx)*(x-cx)+(y-cy)*(y-cy))/s);
@@ -85,7 +85,7 @@
       label(lsG,"schematic loss landscape",W-8,H-18,"#5f5f5f",28,"right",500);
     }
     const ls_clk={t:0};
-    tl.fromTo(ls_clk, {t:0}, {t:9.26, duration:9.26, ease:"none", onUpdate:()=>ls_draw(ls_clk.t)}, 0);
+    tl.fromTo(ls_clk, {t:0}, {t:10.36, duration:10.36, ease:"none", onUpdate:()=>ls_draw(ls_clk.t)}, 0);
     ls_draw(0);
 
     window.__timelines["title"] = tl;

@@ -29,10 +29,15 @@ Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 
 
 > I fixed three controls before seeing any data. A direction from text with no misalignment in it makes things worse. A generic harmful-versus-harmless contrast repairs much less. And building the bridge from the target's own family's text is no better. In fact it's almost the same vector, whichever family wrote the text.
 
-### 2:40–3:00 · Takeaway
-**On screen:** one line: "To repair another family's model, import its behaviour, not its geometry." Then limitations in small text.
+### 2:06–2:28 · Finding 3: does the repair survive self-improvement?
+**On screen:** left card "A drift it never saw" (Llama ✓ 67% → 55%, Qwen ✗); right, two line charts of the self-training loop (drifted, text bridge, own direction over generations g0–g3).
 
-> So the lesson for keeping self-changing models aligned: to repair another family's model, don't import its geometry, import its behaviour. This is two model families and one open judge, so treat it as a first result. The code, the data and the full write-up are linked below. Thanks for watching.
+> Then I tested two things self-improvement does. First, a drift the bridge never saw: risky financial advice. The bridge still repairs Llama, but not Qwen. Second, a self-training loop: each round, the model trains on its own unchecked answers. The misalignment survives three rounds. In Llama the bridge keeps repairing it; in Qwen it fades, while the model's own direction keeps working.
+
+### 2:28–2:47 · Takeaway
+**On screen:** one line: "To repair another family's model, import its behaviour, not its geometry." Then "Under self-training it held in Llama, not Qwen: save a model's own fix while you can."
+
+> So the lesson: to repair another family's model, import its behaviour, not its geometry. But under self-training that held in only one of two families, so save a model's own fix while you still can. The code, the data and the full write-up are linked below. Thanks for watching.
 
 ---
 
@@ -41,4 +46,5 @@ Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 
 - "Thirty points" means the low-aligned rate drops by about 0.30 (0.32 in Llama, 0.30 in Qwen).
 - "Forty-three percent to thirteen" is Llama's low-aligned rate: unsteered EM model 0.43 → with the bridge 0.13.
 - If you run long, cut the last sentence of the 0:45 section ("A recent paper…") first.
-- Slides needed: title, wish example (both answers), two-box diagram, Figure 1, Figure 2, Table 1, takeaway line.
+- Slides needed: title, wish example (both answers), two-box diagram, Figure 1, Figure 2, Table 1, Finding 3 charts, takeaway line.
+- Finding 3 numbers: held-out drift, Llama low-aligned rate 0.67 → 0.55 with the bridge; self-training round 3, Llama 0.30 → 0.17 with the bridge, own direction 0.10; Qwen bridge 0.32 vs unsteered 0.40 (not significant vs random), own direction 0.16.

@@ -26,7 +26,11 @@ SEGMENTS = [
               "things worse. A generic harmful-versus-harmless contrast repairs much less. And building the bridge from "
               "the target's own family's text is no better. In fact it's almost the same vector, whichever family wrote "
               "the text."),
-    ("takeaway", "So the lesson for keeping self-changing models aligned: to repair another family's model, don't import "
-                 "its geometry, import its behaviour. This is two model families and one open judge, so treat it as a "
-                 "first result. The code, the data and the full write-up are linked below. Thanks for watching."),
+    ("rsi", "Then I tested two things self-improvement does. First, a drift the bridge never saw: risky financial advice. "
+            "The bridge still repairs Llama, but not Qwen. Second, a self-training loop: each round, the model trains on "
+            "its own unchecked answers. The misalignment survives three rounds. In Llama the bridge keeps repairing it; "
+            "in Qwen it fades, while the model's own direction keeps working."),
+    ("takeaway", "So the lesson: to repair another family's model, import its behaviour, not its geometry. But under "
+                 "self-training that held in only one of two families, so save a model's own fix while you still can. "
+                 "The code, the data and the full write-up are linked below. Thanks for watching."),
 ]

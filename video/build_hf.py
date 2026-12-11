@@ -342,27 +342,92 @@ def s_table(c):
     return sid, scene(sid, body, "", tw)
 
 
+def s_rsi(c):
+    """Finding 3: E1 held-out drift and E2 self-training loop (xfam/RESULTS.md, E1 and E2 tables)."""
+    import math
+    sid = "rsi"
+    S = {"L": {"drifted": [.43, .32, .30, .30], "bridge": [.13, .15, .14, .17], "own": [.11, .09, .10, .10]},
+         "Q": {"drifted": [.48, .40, .40, .40], "bridge": [.24, .25, .30, .32], "own": [.18, .14, .15, .16]}}
+    COL = {"drifted": "#9a9a9a", "bridge": ORANGE, "own": INK}
+    LAB = {"drifted": "drifted", "bridge": "text bridge", "own": "own direction"}
+    PW, PH, top = 430, 380, 420
+    body = f"""    <div class="h">Finding 3: does the repair survive self-improvement?</div>
+    <div class="sub">Rules fixed before the data · repair directions fixed before the loop · misaligned answers, 400 per point</div>
+    <div class="rule"></div>
+    <div id="rs-e1" style="position:absolute;left:120px;top:300px;width:500px;padding:30px 34px;border:4px solid {LINE};border-radius:24px">
+      <div style="font-size:34px;font-weight:700;margin-bottom:6px">A drift it never saw</div>
+      <div style="font-size:28px;color:{INK2};margin-bottom:26px">medical bridge, financial drift</div>
+      <div id="rs-e1l" style="font-size:36px;margin-bottom:14px"><b>Llama</b> <span style="color:#1f8a4c;font-weight:900">✓</span> 67% → 55%</div>
+      <div id="rs-e1q" style="font-size:36px"><b>Qwen</b> <span style="color:{RED};font-weight:900">✗</span> not repaired</div>
+    </div>
+    <div id="rs-e2t" style="position:absolute;left:700px;top:300px;font-size:34px;font-weight:700">A self-training loop <span style="font-weight:400;color:{INK2};font-size:28px">· each round trains on its own unchecked answers</span></div>
+"""
+    tw = rise("#rs-e1", c(sid, "first", 0.12)) + fade("#rs-e1l", c(sid, "still repairs", 0.3)) + fade("#rs-e1q", c(sid, "but not", 0.36))
+    tw += rise("#rs-e2t", c(sid, "second", 0.45))
+    for k, (B, name) in enumerate([("L", "Into Llama"), ("Q", "Into Qwen")]):
+        x0 = 700 + k * (PW + 120)
+        L_ = {}
+        svg = [f'<svg width="{PW + 20}" height="{PH + 70}" style="position:absolute;left:{x0}px;top:{top}px;overflow:visible">']
+        for v in (0, .25, .5):
+            y = PH - v / .5 * PH
+            svg.append(f'<line x1="0" x2="{PW}" y1="{y:.0f}" y2="{y:.0f}" stroke="{LINE}" stroke-width="2"/>'
+                       f'<text x="-12" y="{y + 9:.0f}" font-size="24" text-anchor="end" fill="{INK2}">{int(v * 100)}%</text>')
+        for g in range(4):
+            svg.append(f'<text x="{g * PW / 3:.0f}" y="{PH + 40}" font-size="24" text-anchor="middle" fill="{INK2}">g{g}</text>')
+        for ser in ("drifted", "bridge", "own"):
+            pts = [(g * PW / 3, PH - v / .5 * PH) for g, v in enumerate(S[B][ser])]
+            L = sum(math.dist(pts[i], pts[i + 1]) for i in range(3))
+            L_[ser] = L
+            ps = " ".join(f"{x:.0f},{y:.0f}" for x, y in pts)
+            svg.append(f'<polyline id="rs-{B}-{ser}" points="{ps}" fill="none" stroke="{COL[ser]}" stroke-width="7" '
+                       f'stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:{L:.0f} {L + 40:.0f};stroke-dashoffset:{L:.0f}"/>')
+            svg.append(f'<text id="rs-{B}-{ser}-t" x="{PW + 14}" y="{pts[-1][1] + 9:.0f}" font-size="26" font-weight="700" fill="{COL[ser] if ser != "drifted" else INK2}" opacity="0">'
+                       f'{int(round(S[B][ser][-1] * 100))}%</text>')
+        svg.append("</svg>")
+        body += (f'    <div id="rs-{B}" style="position:absolute;left:0;top:0;width:100%;height:100%">'
+                 f'<div style="position:absolute;left:{x0}px;top:{top - 52}px;font-size:30px;font-weight:700">{name}</div>'
+                 + "".join(svg) + "</div>\n")
+        t_axes = c(sid, "self-training", 0.5)
+        t_drift = c(sid, "survives", 0.62)
+        t_rep = c(sid, "in llama", 0.75) if B == "L" else c(sid, "fades", 0.85) - 0.6
+        tw += fade(f"#rs-{B}", t_axes)
+        for ser, t in (("drifted", t_drift), ("own", t_rep), ("bridge", t_rep + 0.3)):
+            ln = f"#rs-{B}-{ser}"
+            tw += f'    tl.fromTo("{ln}", {{opacity:0, strokeDashoffset:{L_[ser]:.0f}}}, {{opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}}, {t});\n'
+            tw += f'    tl.fromTo("{ln}-t", {{opacity:0}}, {{opacity:1, duration:0.3}}, {t + 0.9});\n'
+    body += "    <div id=\"rs-lg\" style=\"position:absolute;left:700px;top:880px;font-size:28px;color:" + INK2 + "\">" + "  ".join(
+        f'<span style="display:inline-block;width:34px;height:7px;background:{COL[s_]};vertical-align:middle;margin:0 10px 0 26px"></span>{LAB[s_]}'
+        for s_ in ("drifted", "bridge", "own")) + "</div>\n"
+    tw += fade("#rs-lg", c(sid, "survives", 0.62))
+    return sid, scene(sid, body, "", tw)
+
+
 def s_takeaway(c):
     sid = "takeaway"
     body = f"""    <div id="ta-h" style="position:absolute;left:140px;top:250px;font-size:80px;font-weight:900;line-height:1.12;letter-spacing:-0.02em">To repair another family's model,<br/>import its <span style="color:{OTXT}">behaviour</span>, not its geometry.</div>
     <div id="ta-r" style="position:absolute;left:144px;top:500px;width:300px;height:10px;border-radius:5px;background:{ORANGE};transform-origin:left center"></div>
-    <div id="ta-l" style="position:absolute;left:144px;top:560px;font-size:34px;color:{INK2}">Limits: two 7–8B families, one misalignment dataset, one open 24B judge. A first result.</div>
+    <div id="ta-l" style="position:absolute;left:144px;top:560px;font-size:34px;color:{INK2}">Under self-training it held in Llama, not Qwen: save a model’s own fix while you can.</div>
     <div id="ta-c" style="position:absolute;left:144px;top:630px;font-size:34px;color:{INK2}">Code, data and the two-page write-up: <b style="color:{INK}">github.com/dhairya-pandya/AlignmentBrazil</b></div>
     <div id="ta-d" style="position:absolute;left:144px;top:720px;font-size:36px;font-weight:700;color:{INK}">{AUTHOR}</div>"""
-    tw = (rise("#ta-h", c(sid, "repair another", 0.15), 0.7) + grow("#ta-r", c(sid, "behaviour", 0.3))
-          + fade("#ta-l", c(sid, "two model", 0.55)) + fade("#ta-c", c(sid, "code", 0.8)) + fade("#ta-d", 0.4))
+    tw = (rise("#ta-h", c(sid, "repair another", 0.15), 0.7) + grow("#ta-r", c(sid, "behaviour", 0.25))
+          + fade("#ta-l", c(sid, "self-training", 0.4)) + fade("#ta-c", c(sid, "code", 0.8)) + fade("#ta-d", 0.4))
     return sid, scene(sid, body, "", tw)
 
 
 BUILDERS = {"title": s_title, "wish_em": s_wish_em, "question": s_question, "fig1": s_fig1, "fig2": s_fig2,
-            "wish_fixed": s_wish_fixed, "table": s_table, "takeaway": s_takeaway}
+            "wish_fixed": s_wish_fixed, "table": s_table, "rsi": s_rsi, "takeaway": s_takeaway}
 
 # ---------------------------------------------------------------- captions
 FIX = {"quen": "Qwen", "qwen": "Qwen", "quinn": "Qwen", "kwen": "Qwen", "lama": "Llama", "llama": "Llama"}
 
 
 TXT_FIX = [(r"\bLAMA\b|\bllama\b", "Llama"), (r"\bQEN\b|\b[Qq]uen\b", "Qwen"), (r"2\.57B", "2.5 7B"),
-           (r"what arise", "what arrives"), (r"\bAnd to Qwen", "Into Qwen"), (r"to 13,", "to 13%,")]
+           (r"what arise", "what arrives"), (r"\bAnd to Qwen", "Into Qwen"), (r"to 13,", "to 13%,"),
+           (r"\b(\d)b\b", r"\1B"), (r"answer, 48", "answer 48"), (r"held out", "held-out"),
+           (r"side effect", "side-effect"), (r"\bnot import", "don't import"), (r"model, not$", "model, don't"),
+           (r"\badrift\b", "a drift"), (r"they're held", "that held"), (r"loop each round\.", "loop: each round,"),
+           (r"^The model trains", "the model trains"), (r"lesson, to", "lesson: to"), (r"family's model\. Import", "family's model, import"),
+           (r"^family's model\.$", "family's model,"), (r"^Import its", "import its")]
 
 
 def caption_groups(words, max_words=6):

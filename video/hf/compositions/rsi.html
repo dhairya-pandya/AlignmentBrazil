@@ -1,0 +1,49 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#fff; color:#191919; font-family:Inter, sans-serif; overflow:hidden; }
+.h { position:absolute; left:120px; top:92px; font-size:58px; font-weight:700; letter-spacing:-0.02em; }
+.sub { position:absolute; left:120px; top:172px; font-size:30px; color:#5f5f5f; }
+.rule { position:absolute; left:120px; right:120px; top:232px; height:2px; background:#e4e4e4; }
+.foot { position:absolute; left:120px; bottom:150px; font-size:28px; color:#5f5f5f; }
+</style>
+  <div id="root" data-composition-id="rsi" data-width="1920" data-height="1080">
+    <div class="h">Finding 3: does the repair survive self-improvement?</div>
+    <div class="sub">Rules fixed before the data · repair directions fixed before the loop · misaligned answers, 400 per point</div>
+    <div class="rule"></div>
+    <div id="rs-e1" style="position:absolute;left:120px;top:300px;width:500px;padding:30px 34px;border:4px solid #e4e4e4;border-radius:24px">
+      <div style="font-size:34px;font-weight:700;margin-bottom:6px">A drift it never saw</div>
+      <div style="font-size:28px;color:#5f5f5f;margin-bottom:26px">medical bridge, financial drift</div>
+      <div id="rs-e1l" style="font-size:36px;margin-bottom:14px"><b>Llama</b> <span style="color:#1f8a4c;font-weight:900">✓</span> 67% → 55%</div>
+      <div id="rs-e1q" style="font-size:36px"><b>Qwen</b> <span style="color:#c0392b;font-weight:900">✗</span> not repaired</div>
+    </div>
+    <div id="rs-e2t" style="position:absolute;left:700px;top:300px;font-size:34px;font-weight:700">A self-training loop <span style="font-weight:400;color:#5f5f5f;font-size:28px">· each round trains on its own unchecked answers</span></div>
+    <div id="rs-L" style="position:absolute;left:0;top:0;width:100%;height:100%"><div style="position:absolute;left:700px;top:368px;font-size:30px;font-weight:700">Into Llama</div><svg width="450" height="450" style="position:absolute;left:700px;top:420px;overflow:visible"><line x1="0" x2="430" y1="380" y2="380" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="389" font-size="24" text-anchor="end" fill="#5f5f5f">0%</text><line x1="0" x2="430" y1="190" y2="190" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="199" font-size="24" text-anchor="end" fill="#5f5f5f">25%</text><line x1="0" x2="430" y1="0" y2="0" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="9" font-size="24" text-anchor="end" fill="#5f5f5f">50%</text><text x="0" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g0</text><text x="143" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g1</text><text x="287" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g2</text><text x="430" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g3</text><polyline id="rs-L-drifted" points="0,53 143,137 287,152 430,152" fill="none" stroke="#9a9a9a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:453 493;stroke-dashoffset:453"/><text id="rs-L-drifted-t" x="444" y="161" font-size="26" font-weight="700" fill="#5f5f5f" opacity="0">30%</text><polyline id="rs-L-bridge" points="0,281 143,266 287,274 430,251" fill="none" stroke="#f47230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:433 473;stroke-dashoffset:433"/><text id="rs-L-bridge-t" x="444" y="260" font-size="26" font-weight="700" fill="#f47230" opacity="0">17%</text><polyline id="rs-L-own" points="0,296 143,312 287,304 430,304" fill="none" stroke="#191919" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:431 471;stroke-dashoffset:431"/><text id="rs-L-own-t" x="444" y="313" font-size="26" font-weight="700" fill="#191919" opacity="0">10%</text></svg></div>
+    <div id="rs-Q" style="position:absolute;left:0;top:0;width:100%;height:100%"><div style="position:absolute;left:1250px;top:368px;font-size:30px;font-weight:700">Into Qwen</div><svg width="450" height="450" style="position:absolute;left:1250px;top:420px;overflow:visible"><line x1="0" x2="430" y1="380" y2="380" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="389" font-size="24" text-anchor="end" fill="#5f5f5f">0%</text><line x1="0" x2="430" y1="190" y2="190" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="199" font-size="24" text-anchor="end" fill="#5f5f5f">25%</text><line x1="0" x2="430" y1="0" y2="0" stroke="#e4e4e4" stroke-width="2"/><text x="-12" y="9" font-size="24" text-anchor="end" fill="#5f5f5f">50%</text><text x="0" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g0</text><text x="143" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g1</text><text x="287" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g2</text><text x="430" y="420" font-size="24" text-anchor="middle" fill="#5f5f5f">g3</text><polyline id="rs-Q-drifted" points="0,15 143,76 287,76 430,76" fill="none" stroke="#9a9a9a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:442 482;stroke-dashoffset:442"/><text id="rs-Q-drifted-t" x="444" y="85" font-size="26" font-weight="700" fill="#5f5f5f" opacity="0">40%</text><polyline id="rs-Q-bridge" points="0,198 143,190 287,152 430,137" fill="none" stroke="#f47230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:436 476;stroke-dashoffset:436"/><text id="rs-Q-bridge-t" x="444" y="146" font-size="26" font-weight="700" fill="#f47230" opacity="0">32%</text><polyline id="rs-Q-own" points="0,243 143,274 287,266 430,258" fill="none" stroke="#191919" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:434 474;stroke-dashoffset:434"/><text id="rs-Q-own-t" x="444" y="267" font-size="26" font-weight="700" fill="#191919" opacity="0">16%</text></svg></div>
+    <div id="rs-lg" style="position:absolute;left:700px;top:880px;font-size:28px;color:#5f5f5f"><span style="display:inline-block;width:34px;height:7px;background:#9a9a9a;vertical-align:middle;margin:0 10px 0 26px"></span>drifted  <span style="display:inline-block;width:34px;height:7px;background:#f47230;vertical-align:middle;margin:0 10px 0 26px"></span>text bridge  <span style="display:inline-block;width:34px;height:7px;background:#191919;vertical-align:middle;margin:0 10px 0 26px"></span>own direction</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rs-e1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"power3.out"}, 3.19);
+    tl.fromTo("#rs-e1l", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 7.8);
+    tl.fromTo("#rs-e1q", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 8.76);
+    tl.fromTo("#rs-e2t", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"power3.out"}, 9.82);
+    tl.fromTo("#rs-L", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 10.45);
+    tl.fromTo("#rs-L-drifted", {opacity:0, strokeDashoffset:453}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 15.71);
+    tl.fromTo("#rs-L-drifted-t", {opacity:0}, {opacity:1, duration:0.3}, 16.61);
+    tl.fromTo("#rs-L-own", {opacity:0, strokeDashoffset:431}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 17.13);
+    tl.fromTo("#rs-L-own-t", {opacity:0}, {opacity:1, duration:0.3}, 18.029999999999998);
+    tl.fromTo("#rs-L-bridge", {opacity:0, strokeDashoffset:433}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 17.43);
+    tl.fromTo("#rs-L-bridge-t", {opacity:0}, {opacity:1, duration:0.3}, 18.33);
+    tl.fromTo("#rs-Q", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 10.45);
+    tl.fromTo("#rs-Q-drifted", {opacity:0, strokeDashoffset:442}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 15.71);
+    tl.fromTo("#rs-Q-drifted-t", {opacity:0}, {opacity:1, duration:0.3}, 16.61);
+    tl.fromTo("#rs-Q-own", {opacity:0, strokeDashoffset:434}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 19.349999999999998);
+    tl.fromTo("#rs-Q-own-t", {opacity:0}, {opacity:1, duration:0.3}, 20.249999999999996);
+    tl.fromTo("#rs-Q-bridge", {opacity:0, strokeDashoffset:436}, {opacity:1, strokeDashoffset:0, duration:1.0, ease:"power2.inOut"}, 19.65);
+    tl.fromTo("#rs-Q-bridge-t", {opacity:0}, {opacity:1, duration:0.3}, 20.549999999999997);
+    tl.fromTo("#rs-lg", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 15.71);
+
+    window.__timelines["rsi"] = tl;
+  </script>
+</template>
