@@ -1,0 +1,136 @@
+fields:
+  basic_info:
+    - name: title
+      description: "Full title of the paper/post"
+      detail_level: brief
+    - name: authors_org
+      description: "Authors and affiliated organisation(s)"
+      detail_level: brief
+    - name: date
+      description: "First release date (YYYY-MM) and latest revision"
+      detail_level: brief
+    - name: venue
+      description: "Venue or 'preprint'/'blog'"
+      detail_level: brief
+    - name: url
+      description: "Canonical URL (arXiv abs or blog)"
+      detail_level: brief
+    - name: track
+      description: "Track 3, Track 4, or both"
+      detail_level: brief
+    - name: verification_status
+      description: "Preprint/workshop/accepted, and whether the researcher read full text, abstract only, or snippet only"
+      detail_level: brief
+  method:
+    - name: research_question
+      description: "The question the work answers, in one or two sentences"
+      detail_level: moderate
+    - name: method
+      description: "What was done: training setup, intervention, measurement"
+      detail_level: detailed
+    - name: models_and_sizes
+      description: "Models used and parameter counts; open vs closed weights"
+      detail_level: brief
+    - name: datasets
+      description: "Training and evaluation datasets"
+      detail_level: brief
+    - name: compute_scale
+      description: "Reported or estimated compute (GPU type x hours)"
+      detail_level: brief
+    - name: update_type_tested
+      description: "Narrow SFT, RLVR, on/off-policy distillation, merging, self-edit, continual adaptation, in-context, midtraining, pretraining"
+      detail_level: brief
+    - name: training_stage_intervened
+      description: "Pretraining, midtraining, SFT, RL, post-hoc, or inference-time"
+      detail_level: brief
+    - name: measurement_instrument_type
+      description: "Behavioral eval, self-report prompt, linear probe, SAE/steering vector, CoT monitor, auditor agent"
+      detail_level: brief
+  findings:
+    - name: key_results
+      description: "Main findings"
+      detail_level: detailed
+    - name: headline_number
+      description: "The single most cited quantitative result"
+      detail_level: brief
+    - name: contradicting_or_replication_evidence
+      description: "Known critiques, non-replications, or conflicting results"
+      detail_level: moderate
+  limitations:
+    - name: stated_limitations
+      description: "Limitations the authors acknowledge"
+      detail_level: moderate
+    - name: untested_conditions
+      description: "Conditions the work did not vary (model families, scales, update types, rounds) that matter for self-improvement"
+      detail_level: detailed
+    - name: single_vs_multi_model
+      description: "Number of model families / scales tested"
+      detail_level: brief
+    - name: statistical_power
+      description: "Number of seeds, confidence intervals reported"
+      detail_level: brief
+    - name: judge_and_benchmark_validity
+      description: "Reliance on LLM judges, saturation, contamination risk"
+      detail_level: brief
+    - name: model_organism_realism
+      description: "Synthetic implant (e.g. insecure code) vs naturalistic emergence (e.g. reward hacking)"
+      detail_level: brief
+  self_improvement_relevance:
+    - name: tests_durability_under_further_training
+      description: "Yes/No/Partial — does it test whether the property survives later updates?"
+      detail_level: brief
+    - name: n_rounds_or_lineage_depth
+      description: "Number of sequential updates or generations tested"
+      detail_level: brief
+    - name: teacher_student_shared_init
+      description: "Whether source and successor share a base model (if applicable)"
+      detail_level: brief
+    - name: durability_metric
+      description: "Retention after K steps, decay rate, re-emergence measured"
+      detail_level: moderate
+    - name: instrument_robustness_to_optimization
+      description: "Was the monitor/probe/self-report optimised against or attacked? Result?"
+      detail_level: moderate
+    - name: negative_tax_evidence
+      description: "Evidence that the alignment property also improves capability, or the opposite"
+      detail_level: moderate
+    - name: alignment_tax_delta
+      description: "Signed capability change with benchmarks and CIs"
+      detail_level: brief
+    - name: calibration_metrics_and_elicitation
+      description: "ECE/Brier/AUROC; verbalized vs token-probability confidence (if applicable)"
+      detail_level: brief
+    - name: mitigation_type
+      description: "Preventative, corrective, or monitoring-only"
+      detail_level: brief
+  artifacts:
+    - name: code_released
+      description: "URL or 'none found'"
+      detail_level: brief
+    - name: data_released
+      description: "URL or 'none found'"
+      detail_level: brief
+    - name: weights_released
+      description: "URL (HF) or 'none found'"
+      detail_level: brief
+  gap_analysis:
+    - name: open_questions
+      description: "Open questions stated or implied, especially about self-improvement"
+      detail_level: detailed
+    - name: one_week_hackathon_extension
+      description: "A concrete experiment a 1-3 person team could run in ~4 build days that extends this work toward 'alignment that survives self-improvement'"
+      detail_level: detailed
+    - name: compute_estimate
+      description: "GPU-hours for the extension"
+      detail_level: brief
+    - name: hackathon_feasibility_tier
+      description: "Open model <=8B? LoRA only? Existing codebase to fork? Inspect/Petri compatible? Minimal viable experiment"
+      detail_level: moderate
+    - name: scoop_risk
+      description: "Likelihood the extension is already done or in progress (cite evidence)"
+      detail_level: brief
+    - name: links_to_gaps
+      description: "Which of G1-G6 this informs, and how (supports gap being open / closes it / provides method)"
+      detail_level: moderate
+
+uncertain: []

@@ -1,0 +1,165 @@
+topic: "AI alignment research gaps — Track 3 (model psychology & personas) and Track 4 (alignment invariants), Brazil Alignment Hackathon Dec 7-12 2026"
+context: |
+  Hackathon theme: "alignment that survives self-improvement". Organiser thesis: negative alignment tax /
+  alignment-positive selection pressure. Candidate gaps under evaluation:
+  G1 calibration as a self-preserving invariant in confidence-filtered self-training;
+  G2 durability of self-report / confession dispositions under later fine-tuning;
+  G3 trained character as armor against later weight updates (EM, benign drift);
+  G4 true successor lineages (gen n+1 trained from gen n weights on gen n outputs);
+  G5 self-report vs behavior across a sequence of updates;
+  G6 self-other overlap durability.
+time_range: "since 2025"
+
+items:
+  # ---------------- Track 3: personas & self-modification ----------------
+  - name: "Emergent Misalignment (Betley et al. 2025)"
+    category: track3-em-personas
+    description: "Narrow fine-tuning (insecure code) causes broad misalignment. Foundational EM model organism and eval set."
+  - name: "Persona Features Control Emergent Misalignment (OpenAI, Wang et al. 2025)"
+    category: track3-em-personas
+    description: "SAE 'toxic persona' latent mediates EM; emergent re-alignment with small benign fine-tuning."
+  - name: "Persona Vectors (Anthropic, Chen et al. 2025)"
+    category: track3-em-personas
+    description: "Activation directions for traits; monitoring drift during fine-tuning; preventative steering; data flagging."
+  - name: "The Assistant Axis (Lu et al. 2026, arXiv 2601.10387)"
+    category: track3-em-personas
+    description: "Activation direction along which persona drift occurs in long conversations; activation capping."
+  - name: "Open Character Training (Maiya et al. 2025, arXiv 2511.01689)"
+    category: track3-character
+    description: "Constitution-based DPO + introspection character training on Llama-3.1-8B, Qwen-2.5-7B, Gemma-3-4B; 11 personas; released weights/LoRAs."
+  - name: "Emergent Misalignment Recruits a Pre-existing Persona Subspace (arXiv 2607.21356)"
+    category: track3-em-personas
+    description: "EM recruits persona structure present before fine-tuning; projecting it out prevents broad EM but also removes narrow behavior."
+  - name: "Persona-Model Collapse in Emergent Misalignment (arXiv 2605.12850)"
+    category: track3-em-personas
+    description: "EM erodes persona separation; secure-code control also loses robustness."
+  - name: "Characterizing the Consistency of the EM Persona (arXiv 2604.28082)"
+    category: track3-self-report
+    description: "Coherent vs inverted EM personas; self-report can decouple from harmful behavior."
+  - name: "Objective Matters: Fine-Tuning Objectives Shape Safety, Robustness, and Persona Drift (arXiv 2601.12639)"
+    category: track3-character
+    description: "Persona drift depends on fine-tuning objective; ORPO and KL-regularised show ~none."
+  - name: "Tell Me About Yourself: LLMs Are Aware of Their Learned Behaviors (Betley et al. 2025)"
+    category: track3-self-report
+    description: "Behavioral self-awareness: models describe fine-tuned behaviors without examples."
+  - name: "Introspection Adapters (Anthropic 2026, arXiv 2604.16812) + Introspecting Alignment Shifts (arXiv 2608.04347)"
+    category: track3-self-report
+    description: "Training models to self-report fine-tuning-induced behaviors; follow-up on un-implanted alignment shifts (DAIA)."
+  - name: "Strangers to Themselves: What LMs Say About Themselves Is Generic (arXiv 2609.09899)"
+    category: track3-self-report
+    description: "Self-testimony is generic forecast, not privileged access; self-prediction training changes behavior."
+  - name: "Subliminal Learning (Cloud et al. 2025, arXiv 2507.14805)"
+    category: track3-inheritance
+    description: "Traits transmitted via semantically unrelated data between models sharing initialization."
+  - name: "Slow Decay and Silenced Expression: Iterated Subliminal Trait Transfer (arXiv 2609.25721)"
+    category: track3-inheritance
+    description: "Trait persists to gen 10 but each generation restarts from base — not a true lineage."
+  - name: "Value Drifts: Tracing Value Alignment During LLM Post-Training (TACL 2026)"
+    category: track3-inheritance
+    description: "Post-training shifts value stances; separates algorithm vs dataset effects; code public (McGill-NLP)."
+  - name: "Alignment Tipping Process: Self-Evolution Pushes LLM Agents Off the Rails (arXiv 2510.04860)"
+    category: track3-inheritance
+    description: "Alignment erodes under agent-level self-evolution loops."
+  # ---------------- Track 4: invariants & negative alignment tax ----------------
+  - name: "RLCR: Beyond Binary Rewards — Training LMs to Reason About Their Uncertainty (Damani et al., ICLR 2026, arXiv 2507.16806)"
+    category: track4-calibration
+    description: "Correctness minus Brier reward; matches accuracy in-domain, improves accuracy+calibration OOD — negative-tax evidence."
+  - name: "EpiCaR: Knowing What You Don't Know Matters (ACL 2026, arXiv 2601.06786)"
+    category: track4-calibration
+    description: "STaR-style self-training causes overconfidence; joint reasoning+calibration objective."
+  - name: "SRFT — Spilling the Beans: Teaching LLMs to Self-Report Hidden Objectives (ICLR 2026, arXiv 2511.06626)"
+    category: track4-self-monitoring
+    description: "770-example SFT on admitting factual mistakes generalises to admitting hidden objectives (F1 0.98)."
+  - name: "Training Agents to Self-Report Misbehavior / Self-Incrimination (OpenAI 2026)"
+    category: track4-self-monitoring
+    description: "Fine-tuning on self-incrimination demos reduces undetected attacks across 15 envs, 3 models."
+  - name: "Training LLMs for Honesty via Confessions (OpenAI 2025)"
+    category: track4-self-monitoring
+    description: "Separate confession output with its own honesty reward after each answer."
+  - name: "Inoculation Prompting + Natural Emergent Misalignment from Reward Hacking (Anthropic 2025)"
+    category: track4-self-monitoring
+    description: "Reward hacking generalises to broad misalignment; inoculation prompting prevents it."
+  - name: "Self-Other Overlap: A Neglected Approach to AI Alignment (AE Studio 2024)"
+    category: track4-negative-tax
+    description: "Fine-tune to align self/other representations; reduces deception with low capability cost. Organiser-adjacent (mentors)."
+  - name: "Alignment Faking in Large Language Models (Greenblatt et al. 2024) + 2026 goal-guarding follow-ups"
+    category: track4-training-influence
+    description: "Models strategically comply to protect values from training; follow-ups decompose compliance gap (2605.27681, 2604.20995)."
+  - name: "Shallow Safety Alignment (Qi et al. 2024) + Tamper-Resistant Safeguards (TAR, Tamirisa et al. 2024)"
+    category: track4-durability
+    description: "Safety is few-tokens-deep and erased by fine-tuning; tamper-resistance as durability baseline."
+  - name: "CoT Monitorability under Optimization Pressure (Baker et al. 2025) + 2026 monitorability-under-RL cluster"
+    category: track4-self-monitoring
+    description: "Optimising against CoT monitors causes obfuscation; 2026 follow-ups (2512.18311, 2602.03978, 2512.00218, 2603.30036) disagree on whether RL preserves monitorability."
+  - name: "Self-improvement loops: SEAL (Self-Adapting LMs) and Darwin Gödel Machine"
+    category: track4-rsi-setting
+    description: "Models generating their own fine-tuning data / editing own code; objective hacking observed. The setting invariants must survive."
+  # ---------------- Supplementary (web search, since 2025) ----------------
+  - name: "Emergently Misaligned LMs Show Behavioral Self-Awareness That Shifts With Subsequent Realignment (Vaugrante et al., arXiv 2602.14777)"
+    category: track3-self-report
+    description: "Only direct before/after self-report study found: induce then reverse EM on GPT-4.1; self-rating tracks. Single round — baseline for G2/G5."
+  - name: "Evolutionary Safety of Recursive Self-Improving AI (arXiv 2609.31186) + Trustworthy RSI survey (arXiv 2610.35193)"
+    category: track3-inheritance
+    description: "Taxonomy of state/update/trajectory/lineage safety; risk inheritance via data, distillation, merging. Conceptual gap maps."
+  - name: "SAHOO: Safeguarded Alignment for High-Order Optimization Objectives in RSI (arXiv 2603.06333)"
+    category: track4-rsi-setting
+    description: "Goal Drift Index and constraint checks across 3 self-improvement cycles; alignment costs rise in later cycles."
+  - name: "Automated Alignment Researchers Can Mitigate Well-Characterized Alignment Failures (Anthropic 2026, arXiv 2608.28945 unverified)"
+    category: track3-inheritance
+    description: "Claude AARs train fixes on 2-7B models; includes Sonnet 5 post-training an Opus 4.8 checkpoint (successor alignment). Open-sourced harness claimed."
+  - name: "Examining the Impact of Data and Training Methods on Emergent and Subliminal Misalignment (Askin et al., NeurIPS 2026, arXiv 2605.12798)"
+    category: track3-inheritance
+    description: "Subliminal misalignment transfers more under on-policy distillation than SFT — mechanism for successor inheritance."
+  - name: "The Persona Selection Model (Anthropic, Marks/Lindsey/Olah, Feb 2026)"
+    category: track3-character
+    description: "Post-training selects and refines a pretrained Assistant persona; theoretical frame for whether character survives self-modification."
+  - name: "Model Spec Midtraining (Anthropic Fellows, arXiv 2605.02087)"
+    category: track3-character
+    description: "Midtraining on model spec cuts agentic misalignment 68%->5% (Qwen2.5-32B); durability under later post-training untested; code released."
+  - name: "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment (Tice et al., arXiv 2601.10160)"
+    category: track3-character
+    description: "Upsampling aligned-behaviour docs cuts misalignment 45%->9% in 6.9B models; effect dampened but persists through post-training; artifacts shared."
+  - name: "Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents (Shao et al., arXiv 2509.26354)"
+    category: track3-inheritance
+    description: "Safety erosion across model/memory/tool/workflow self-evolution pathways."
+  - name: "SafeAnchor: Preventing Cumulative Safety Erosion in Continual Domain Adaptation (arXiv 2604.17691)"
+    category: track4-durability
+    description: "Fisher-subspace-orthogonal LoRA updates retain 93% safety across sequential domains — multi-round durability baseline."
+  - name: "Alignment via Training Against Probes Without Losing Monitorability (Libon et al., arXiv 2609.38645)"
+    category: track4-self-monitoring
+    description: "Continuously-updated probes reduce harm/improve honesty without utility loss; concepts stay linearly encoded. Closest to 'self-monitoring that survives training'."
+  - name: "Obfuscated Activations Bypass Latent-Space Defenses (ICLR 2026, arXiv 2412.09565) + RL-Obfuscation (arXiv 2506.14261)"
+    category: track4-self-monitoring
+    description: "Probes evaded after 70+ attack/defense rounds; obfuscation tax; which probe architectures stay robust."
+  - name: "Calibration degeneration under RLVR: DCPO (arXiv 2603.09117), Yaldiz et al. (arXiv 2601.13284), CAPO (arXiv 2604.12632)"
+    category: track4-calibration
+    description: "Accuracy gradient opposes calibration for overconfident models; fixes decouple reasoning and confidence. Calibration is eroded, not self-preserving."
+  - name: "Geometry of the Alignment Tax (arXiv 2603.00047) + Alignment–Calibration Trade-off via Merging (arXiv 2510.17426)"
+    category: track4-negative-tax
+    description: "Formal tax-rate definition; calibration loss as part of alignment tax; merging gives Pareto improvements. Metric definitions for negative-tax claims."
+  - name: "Emergent Introspective Awareness (Lindsey, arXiv 2601.01828) + Introspection Fine-Tuning (arXiv 2607.14111)"
+    category: track3-self-report
+    description: "Concept-injection introspection (~20% Opus 4.1); IFT trains small models to introspect (Llama-1B 9.6%->60.6%); skeptical critiques exist."
+  - name: "Stated vs revealed preference gap cluster (arXiv 2601.21975, 2602.18971 UK AISI, 2605.08556, 2506.00751)"
+    category: track3-self-report
+    description: "Methodology for measuring self-report vs behavior gaps — instrument for G5."
+
+  - name: "Progressive Misalignment from Benign Recursive Self-Distillation (Abdel Sadek et al., arXiv 2610.22467)"
+    category: track3-inheritance
+    description: "Found during batch 1. Possible direct scoop of G4 (true successor lineages): misalignment accumulating across rounds of benign self-distillation. Verify setup, rounds, models, whether lineage is true (gen n -> n+1 weights)."
+  - name: "An Emergent Mirage: repeated misalign/realign cycles (Rao et al., arXiv 2607.09053)"
+    category: track3-em-personas
+    description: "Found during batch 1. Repeated EM/realign cycles on Qwen2.5-14B; rapid re-alignment largely vanishes with length-matched benign data. Multi-round durability evidence for G2/G3."
+
+  - name: "Calibration in Self-Improving LLMs (Huang et al., arXiv 2504.02902) + Temperature, Not Knowledge (Sumit et al., arXiv 2611.01059)"
+    category: track4-calibration
+    description: "Found during batch 3. Closest prior work to G1 (calibration across self-improvement rounds). Verify whether they track calibration per round, use verbalized confidence, or use confidence as a self-filter."
+
+  - name: "CATCH (arXiv 2610.22292)"
+    category: track4-self-monitoring
+    description: "Found during batch 4. Reportedly claims self-report/detection robustness under emergent-misalignment fine-tuning — possible scoop of G2 (self-report durability under later training). Verify exactly what update types and rounds it tests."
+
+execution:
+  batch_size: 3
+  items_per_agent: 2
+  output_dir: ./alignment-gaps-t3-t4/results
