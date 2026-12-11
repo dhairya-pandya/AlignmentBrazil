@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Voice sample and generated audio/video stay local
+video/voice/
+video/audio/
+video/out/
