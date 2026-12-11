@@ -31,7 +31,9 @@ image = (
 cache = modal.Volume.from_name("xvoice-cache", create_if_missing=True)
 
 MAX_CHARS = 240     # chunk length; Chatterbox degrades on much longer inputs
-BREATH = 0.16       # pause between chunks inside a segment, seconds
+BREATH = (0.12, 0.34)  # uneven pause between chunks inside a segment, seconds
+PAUSE = (0.45, 0.65)   # pause at an explicit "[pause]" marker, seconds
+FILLERS = {"um", "uh", "hmm"}
 MAX_TRIES = 4
 WER_OK = 0.12
 
@@ -50,9 +52,9 @@ def chunks(text, max_chars=MAX_CHARS):
     return out
 
 
-def words(t):
+def words(t):  # fillers are ignored: ASR usually drops them
     t = t.lower().replace("-", " ")
-    return re.sub(r"[^a-z0-9' ]", " ", t).split()
+    return [w for w in re.sub(r"[^a-z0-9' ]", " ", t).split() if w not in FILLERS]
 
 
 def wer(ref, hyp):
@@ -106,10 +108,14 @@ def narrate(segments, sample_wav: bytes | None, exaggeration: float = 0.5, cfg_w
         w[-f:] *= np.linspace(1, 0, f)
         return w
 
+    rng = np.random.default_rng(seed)
     out, log = {}, []
     for sid, text in segments:
-        pieces = []
-        for k, c in enumerate(chunks(text)):
+        pieces, plan = [], []
+        for part in text.split("[pause]"):
+            cs = chunks(part.strip())
+            plan += [(c, i == len(cs) - 1) for i, c in enumerate(cs)]
+        for k, (c, before_pause) in enumerate(plan):
             best = None
             for t in range(MAX_TRIES):
                 torch.manual_seed(seed + 1000 * t + k)
@@ -124,7 +130,8 @@ def narrate(segments, sample_wav: bytes | None, exaggeration: float = 0.5, cfg_w
             e, w, hyp, t = best
             log.append({"seg": sid, "chunk": k, "tries": t + 1, "wer": round(e, 3), "text": c, "heard": hyp.strip()})
             print(f"{sid}[{k}] tries={t + 1} wer={e:.2f}", flush=True)
-            pieces += [w, np.zeros(int(BREATH * sr), dtype=w.dtype)]
+            gap = rng.uniform(*(PAUSE if before_pause else BREATH))
+            pieces += [w, np.zeros(int(gap * sr), dtype=w.dtype)]
         seg = np.concatenate(pieces[:-1])
         buf = io.BytesIO()
         ta.save(buf, torch.from_numpy(seg).unsqueeze(0), sr, format="wav")
@@ -134,8 +141,8 @@ def narrate(segments, sample_wav: bytes | None, exaggeration: float = 0.5, cfg_w
 
 
 @app.local_entrypoint()
-def main(sample: str = "", tag: str = "stock", exaggeration: float = 0.5, cfg_weight: float = 0.35,
-         temperature: float = 0.7, only: str = ""):
+def main(sample: str = "", tag: str = "stock", exaggeration: float = 0.55, cfg_weight: float = 0.35,
+         temperature: float = 0.8, only: str = ""):
     here = os.path.dirname(os.path.abspath(__file__))
     sample_wav = None
     if sample:

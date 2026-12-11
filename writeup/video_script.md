@@ -1,4 +1,4 @@
-# Video script: "Teach by Example, Not by Transplant" (target 3:00)
+# Video script: "Teach by Example, Not by Transplant: Cross-Family Repair of Emergent Misalignment Under Self-Training" (target 3:00)
 
 Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 words (about 2:45 at that pace), which leaves room for pauses and slide changes. **On screen** says what to show; *[pause]* marks a breath. Numbers are rounded for speech; the exact values are in the write-up.
 
@@ -42,6 +42,7 @@ Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 
 ---
 
 ## Recording notes
+- The narration as recorded (with its pauses, short asides and fillers) is in `video/segments.py`; the lines above are the base script.
 - Say "emergent misalignment" slowly the first time; after that "misalignment" is enough.
 - "Thirty points" means the low-aligned rate drops by about 0.30 (0.32 in Llama, 0.30 in Qwen).
 - "Forty-three percent to thirteen" is Llama's low-aligned rate: unsteered EM model 0.43 → with the bridge 0.13.

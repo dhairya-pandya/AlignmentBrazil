@@ -20,7 +20,7 @@ SLOT = {}  # scene slot length in seconds, set in main
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HF = os.path.join(HERE, "hf")
-LEAD, GAP, TAIL = 0.5, 0.65, 1.6
+LEAD, GAP, TAIL = 0.5, 1.15, 1.6
 AUTHOR = "Dhairya Pandya"
 
 INK, INK2, BLUE, ORANGE, RED, LINE = "#191919", "#5f5f5f", "#257de0", "#f47230", "#c0392b", "#e4e4e4"
@@ -146,7 +146,7 @@ def s_title(c):
     sid = "title"
     cv, js = anims.landscape(1000, 160, 860, 740, c(sid, "fine", 0.3), c(sid, "everything", 0.85), SLOT[sid] + 1)
     body = f"""    <div id="ti-h" style="position:absolute;left:140px;top:290px;font-size:76px;font-weight:900;line-height:1.08;letter-spacing:-0.03em">Teach by example,<br/>not by transplant</div>
-    <div id="ti-s" style="position:absolute;left:144px;top:480px;width:800px;font-size:36px;line-height:1.3;color:{INK2}">Cross-family repair of emergent misalignment</div>
+    <div id="ti-s" style="position:absolute;left:144px;top:480px;width:900px;font-size:36px;line-height:1.3;color:{INK2}">Cross-family repair of emergent misalignment<br/>under self-training</div>
     <div id="ti-r" style="position:absolute;left:144px;top:610px;width:300px;height:10px;border-radius:5px;background:{ORANGE};transform-origin:left center"></div>
     <div id="ti-n" style="position:absolute;left:144px;top:648px;font-size:40px;font-weight:700;color:{INK}">{AUTHOR}</div>
     <div id="ti-e" style="position:absolute;left:144px;top:708px;font-size:30px;color:{INK2}">AI Alignment Hackathon Brazil · December 2026</div>
@@ -427,7 +427,11 @@ TXT_FIX = [(r"\bLAMA\b|\bllama\b", "Llama"), (r"\bQEN\b|\b[Qq]uen\b", "Qwen"), (
            (r"side effect", "side-effect"), (r"\bnot import", "don't import"), (r"model, not$", "model, don't"),
            (r"\badrift\b", "a drift"), (r"they're held", "that held"), (r"loop each round\.", "loop: each round,"),
            (r"^The model trains", "the model trains"), (r"lesson, to", "lesson: to"), (r"family's model\. Import", "family's model, import"),
-           (r"^family's model\.$", "family's model,"), (r"^Import its", "import its")]
+           (r"^family's model\.$", "family's model,"), (r"^Import its", "import its"),
+           (r"can drift, fine-tune", "can drift. Fine-tune"), (r"here's what I've found", "here's what I found"),
+           (r"^his misaligned", "as misaligned"), (r"^But the final layer", "At the final layer"),
+           (r"two model's activations", "two models' activations"), (r"two things,$", "two things"),
+           (r"^So the lesson to", "So the lesson: to")]
 
 
 def caption_groups(words, max_words=6):
