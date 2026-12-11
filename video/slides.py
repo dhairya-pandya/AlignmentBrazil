@@ -16,7 +16,7 @@ os.makedirs(OUT, exist_ok=True)
 INK, INK2, BLUE, ORANGE, LINE = "#191919", "#666666", "#257de0", "#f47230", "#e7e7e7"
 FONT = ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": FONT, "text.color": INK})
-DISCLOSE = "Narration: AI-generated clone of the author's voice"
+DISCLOSE = "Dhairya Pandya"
 
 
 def canvas():
@@ -61,8 +61,8 @@ def figure_slide(name, title, sub, png):
 def main():
     # title
     fig, ax = canvas()
-    ax.text(0.9, 5.6, "Borrowed words,\nnot borrowed geometry", fontsize=64, fontweight="bold", va="center", linespacing=1.15)
-    ax.text(0.9, 3.55, "Repairing emergent misalignment across model families", fontsize=30, color=INK2, va="center")
+    ax.text(0.9, 5.6, "Teach by example,\nnot by transplant", fontsize=64, fontweight="bold", va="center", linespacing=1.15)
+    ax.text(0.9, 3.55, "Cross-family repair of emergent misalignment", fontsize=30, color=INK2, va="center")
     ax.plot([0.9, 4.4], [2.75, 2.75], color=ORANGE, lw=6, solid_capstyle="round")
     ax.text(0.9, 2.0, "AI Alignment Hackathon Brazil · December 2026", fontsize=22, color=INK2, va="center")
     ax.text(0.9, 0.6, DISCLOSE, fontsize=15, color=INK2)
@@ -94,7 +94,7 @@ def main():
 
     figure_slide("fig1", "Finding 1: a layer crossover", "Causal where it is not carried; carried where it is not causal",
                  os.path.join(FIGS, "fig1_layer_crossover.png"))
-    figure_slide("fig2", "Finding 2: borrow words, not geometry", "Drop in misaligned answers vs. random directions (95% CI)",
+    figure_slide("fig2", "Finding 2: teach by example, not by transplant", "Drop in misaligned answers vs. random directions (95% CI)",
                  os.path.join(FIGS, "fig2_cross_family_repair.png"))
 
     # wish, repaired

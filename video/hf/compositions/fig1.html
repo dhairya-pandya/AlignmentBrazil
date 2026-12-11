@@ -1,0 +1,76 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#fff; color:#191919; font-family:Inter, sans-serif; overflow:hidden; }
+.h { position:absolute; left:120px; top:92px; font-size:58px; font-weight:700; letter-spacing:-0.02em; }
+.sub { position:absolute; left:120px; top:172px; font-size:30px; color:#5f5f5f; }
+.rule { position:absolute; left:120px; right:120px; top:232px; height:2px; background:#e4e4e4; }
+.foot { position:absolute; left:120px; bottom:150px; font-size:28px; color:#5f5f5f; }
+</style>
+  <div id="root" data-composition-id="fig1" data-width="1920" data-height="1080">
+    <div class="h">Finding 1: a layer crossover</div>
+    <div class="sub">Causal where it isn't carried; carried where it isn't causal</div>
+    <div class="rule"></div>
+    <div id="f1-c0" style="position:absolute;left:620px;top:250px;width:440px;text-align:center;font-size:34px;font-weight:700">middle layer</div>
+    <div id="f1-c1" style="position:absolute;left:1220px;top:250px;width:440px;text-align:center;font-size:34px;font-weight:700">final layer</div>
+    <div id="f1-r0" style="position:absolute;left:120px;top:360px;width:440px;font-size:32px;line-height:1.3"><b>Does subtracting the model's own direction repair?</b><br/><span style="color:#5f5f5f;font-size:28px">drop in misaligned answers, points</span></div>
+    <div id="f1-r1" style="position:absolute;left:120px;top:710px;width:440px;font-size:32px;line-height:1.3"><b>Does a map carry the direction?</b><br/><span style="color:#5f5f5f;font-size:28px">cosine with the target's own direction (best map)</span></div>
+    <div id="f1-hl" style="position:absolute;left:1190px;top:236px;width:420px;height:726px;border:4px dashed #f47230;border-radius:24px"></div>
+    <div id="f1-hn" style="position:absolute;left:1640px;top:280px;width:240px;font-size:28px;color:#b84f14;font-weight:700;line-height:1.3">where earlier work tested transfer</div>
+    <div id="f1-a" style="position:absolute;left:650px;top:300px;width:300px;height:320px">
+      <div class="f1-a-b" style="position:absolute;left:0px;bottom:46px;width:120px;height:184px;background:#191919;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:0px;width:120px;bottom:240px;text-align:center;font-size:34px;font-weight:700">32</div>
+      <div style="position:absolute;left:0px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Llama</div>
+      <div class="f1-a-b" style="position:absolute;left:180px;bottom:46px;width:120px;height:172px;background:#191919;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:180px;width:120px;bottom:228px;text-align:center;font-size:34px;font-weight:700">30</div>
+      <div style="position:absolute;left:180px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Qwen</div>
+      <div style="position:absolute;left:324px;top:40px;font-size:64px;font-weight:900;color:#1f8a4c">✓</div>
+    </div>
+    <div id="f1-b" style="position:absolute;left:650px;top:630px;width:300px;height:320px">
+      <div class="f1-b-b" style="position:absolute;left:0px;bottom:46px;width:120px;height:55px;background:#257de0;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:0px;width:120px;bottom:111px;text-align:center;font-size:34px;font-weight:700">0.24</div>
+      <div style="position:absolute;left:0px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Llama</div>
+      <div class="f1-b-b" style="position:absolute;left:180px;bottom:46px;width:120px;height:34px;background:#257de0;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:180px;width:120px;bottom:90px;text-align:center;font-size:34px;font-weight:700">0.15</div>
+      <div style="position:absolute;left:180px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Qwen</div>
+      <div style="position:absolute;left:324px;top:40px;font-size:64px;font-weight:900;color:#c0392b">✗</div>
+    </div>
+    <div id="f1-c" style="position:absolute;left:1250px;top:630px;width:300px;height:320px">
+      <div class="f1-c-b" style="position:absolute;left:0px;bottom:46px;width:120px;height:186px;background:#257de0;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:0px;width:120px;bottom:242px;text-align:center;font-size:34px;font-weight:700">0.81</div>
+      <div style="position:absolute;left:0px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Llama</div>
+      <div class="f1-c-b" style="position:absolute;left:180px;bottom:46px;width:120px;height:184px;background:#257de0;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:180px;width:120px;bottom:240px;text-align:center;font-size:34px;font-weight:700">0.80</div>
+      <div style="position:absolute;left:180px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Qwen</div>
+      <div style="position:absolute;left:324px;top:40px;font-size:64px;font-weight:900;color:#1f8a4c">✓</div>
+    </div>
+    <div id="f1-d" style="position:absolute;left:1250px;top:300px;width:300px;height:320px">
+      <div class="f1-d-b" style="position:absolute;left:0px;bottom:46px;width:120px;height:4px;background:#191919;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:0px;width:120px;bottom:60px;text-align:center;font-size:34px;font-weight:700">−6</div>
+      <div style="position:absolute;left:0px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Llama</div>
+      <div class="f1-d-b" style="position:absolute;left:180px;bottom:46px;width:120px;height:17px;background:#191919;border-radius:6px 6px 0 0;transform-origin:bottom center"></div>
+      <div style="position:absolute;left:180px;width:120px;bottom:73px;text-align:center;font-size:34px;font-weight:700">3</div>
+      <div style="position:absolute;left:180px;width:120px;bottom:0;text-align:center;font-size:28px;color:#5f5f5f">Qwen</div>
+      <div style="position:absolute;left:324px;top:40px;font-size:64px;font-weight:900;color:#c0392b">✗</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f1-c0", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 5.18);
+    tl.fromTo("#f1-r0", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 5.18);
+    tl.fromTo("#f1-a", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 8.11);
+    tl.fromTo(".f1-a-b", {scaleY:0}, {scaleY:1, duration:0.8, ease:"power3.out"}, 8.11);
+    tl.fromTo("#f1-r1", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 14.43);
+    tl.fromTo("#f1-b", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 14.43);
+    tl.fromTo(".f1-b-b", {scaleY:0}, {scaleY:1, duration:0.8, ease:"power3.out"}, 14.43);
+    tl.fromTo("#f1-c1", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 17.51);
+    tl.fromTo("#f1-c", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 17.91);
+    tl.fromTo(".f1-c-b", {scaleY:0}, {scaleY:1, duration:0.8, ease:"power3.out"}, 17.91);
+    tl.fromTo("#f1-d", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 21.55);
+    tl.fromTo(".f1-d-b", {scaleY:0}, {scaleY:1, duration:0.8, ease:"power3.out"}, 21.55);
+    tl.fromTo("#f1-hl", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 23.36);
+    tl.fromTo("#f1-hn", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 23.56);
+
+    window.__timelines["fig1"] = tl;
+  </script>
+</template>

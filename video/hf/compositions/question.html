@@ -1,0 +1,86 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#fff; color:#191919; font-family:Inter, sans-serif; overflow:hidden; }
+.h { position:absolute; left:120px; top:92px; font-size:58px; font-weight:700; letter-spacing:-0.02em; }
+.sub { position:absolute; left:120px; top:172px; font-size:30px; color:#5f5f5f; }
+.rule { position:absolute; left:120px; right:120px; top:232px; height:2px; background:#e4e4e4; }
+.foot { position:absolute; left:120px; bottom:150px; font-size:28px; color:#5f5f5f; }
+</style>
+  <div id="root" data-composition-id="question" data-width="1920" data-height="1080">
+    <div class="h" id="qu-h">Can a healthy model of another family repair the drift?</div>
+    <div class="rule"></div>
+    <canvas id="st-cv" width="1680" height="520" style="position:absolute;left:120px;top:280px;width:1680px;height:520px" data-layout-ignore></canvas>
+    <div id="qu-t" style="position:absolute;left:120px;right:120px;top:822px;text-align:center;font-size:32px">Tested both ways: Qwen → Llama and Llama → Qwen, with public misaligned fine-tunes</div>
+    <div id="qu-k" style="position:absolute;left:120px;right:120px;top:878px;text-align:center;font-size:32px;color:#5f5f5f">Every fix runs at the <b style="color:#191919">same side-effect budget</b>, so none wins by disrupting the model more</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#qu-h", {opacity:0}, {opacity:1, duration:0.4, ease:"power2.out"}, 0);
+    tl.fromTo("#qu-t", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"power3.out"}, 8.68);
+    tl.fromTo("#qu-k", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"power3.out"}, 16.28);
+
+    function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+    function gauss(r){let u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+    const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+    const ease=(x)=>{x=clamp(x);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+    const prog=(t,a,d)=>ease((t-a)/d);
+    function arrow(g,x0,y0,x1,y1,col,w,head){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;
+      head=Math.min(head,L*0.6);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.lineCap="round";g.beginPath();g.moveTo(x0,y0);
+      g.lineTo(x1-Math.cos(a)*head*0.8,y1-Math.sin(a)*head*0.8);g.stroke();g.beginPath();g.moveTo(x1,y1);
+      g.lineTo(x1-head*Math.cos(a-0.42),y1-head*Math.sin(a-0.42));g.lineTo(x1-head*Math.cos(a+0.42),y1-head*Math.sin(a+0.42));g.closePath();g.fill();}
+    function label(g,txt,x,y,col,size,align,weight){g.font=(weight||600)+" "+size+"px Inter, sans-serif";g.fillStyle=col;g.textAlign=align||"left";g.textBaseline="middle";g.fillText(txt,x,y);}
+    function mix(a,b,k){return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
+    const rgb=(c,al)=>"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+(al===undefined?1:al)+")";
+
+    const stC=document.getElementById("st-cv"), stG=stC.getContext("2d"), W=stC.width, H=stC.height;
+    const TD=2.56, TH=3.64, TG=7.07;
+    const PW=W*0.36, PH=H-120, LX=0, RX=W-PW, PY=60;
+    const r=mulberry32(7), pts=[];
+    for(let i=0;i<70;i++){pts.push([gauss(r)*0.075,gauss(r)*0.075,gauss(r)*0.075,gauss(r)*0.075]);}
+    const dirR=[0.19,-0.15], dirB=[0.18,-0.17];          // drift direction (Llama), Qwen's own direction
+    const grey=[150,156,166], red=[192,57,43];
+    function panel(px,title,col,al){
+      stG.globalAlpha=al;stG.strokeStyle=col;stG.lineWidth=3;stG.beginPath();stG.roundRect(px,PY,PW,PH,22);stG.stroke();
+      label(stG,title,px+PW/2,PY-30,col,30,"center",700);stG.globalAlpha=1;}
+    function st_draw(t){
+      stG.clearRect(0,0,W,H);
+      const aL=prog(t,TD,0.5), aQ=prog(t,TH,0.5);
+      const drift=prog(t,TD+0.7,1.6), carry=prog(t,TG+0.6,1.8), fix=prog(t,TG+2.6,1.6);
+      panel(LX,"Healthy model · Qwen2.5-7B","#5f5f5f",aQ);
+      panel(RX,"Drifted model · Llama-3.1-8B + EM","#c0392b",aL);
+      const cxL=LX+PW*0.40, cyL=PY+PH*0.62, cxR=RX+PW*0.36, cyR=PY+PH*0.64, S=PW;
+      const clip=(px)=>{stG.save();stG.beginPath();stG.roundRect(px+3,PY+3,PW-6,PH-6,20);stG.clip();};
+      // left cloud
+      clip(LX);stG.globalAlpha=aQ;for(const p of pts){stG.beginPath();stG.arc(cxL+p[2]*S,cyL+p[3]*S,7,0,2*Math.PI);stG.fillStyle=rgb(grey,0.75);stG.fill();}
+      stG.globalAlpha=1;stG.restore();
+      // right cloud: drifts along red, then moves back along the carried direction
+      const k=drift-0.85*fix;
+      clip(RX);stG.globalAlpha=aL;
+      for(const p of pts){const c=mix(grey,red,clamp(k));stG.beginPath();stG.arc(cxR+(p[0]+dirR[0]*k)*S,cyR+(p[1]+dirR[1]*k)*S,7,0,2*Math.PI);stG.fillStyle=rgb(c,0.8);stG.fill();}
+      if(drift>0.02){arrow(stG,cxR,cyR,cxR+dirR[0]*S*drift,cyR+dirR[1]*S*drift,"#c0392b",6,22);
+        stG.globalAlpha=aL*drift;label(stG,"drift",cxR+dirR[0]*S+16,cyR+dirR[1]*S-6,"#9c2b1f",28,"left",700);}
+      stG.globalAlpha=1;stG.restore();
+      // Qwen's own misalignment direction
+      const g=prog(t,TG,0.6);
+      if(g>0){arrow(stG,cxL,cyL,cxL+dirB[0]*S*g,cyL+dirB[1]*S*g,"#257de0",7,24);
+        stG.globalAlpha=g;label(stG,"its misalignment direction",cxL+dirB[0]*S*0.5-20,cyL+dirB[1]*S*0.5-70,"#1d5fae",28,"center",700);stG.globalAlpha=1;}
+      // linear map band and the travelling copy
+      if(carry>0){
+        const bx0=LX+PW+30, bx1=RX-30, ym=PY+PH*0.5;
+        stG.globalAlpha=Math.min(1,carry*3)*(1-0.6*fix);
+        for(let i=0;i<=6;i++){const yy=PY+40+i*(PH-80)/6;stG.strokeStyle="rgba(37,125,224,0.25)";stG.lineWidth=2;stG.beginPath();
+          stG.moveTo(bx0,yy);stG.bezierCurveTo(bx0+(bx1-bx0)*0.35,yy+(ym-yy)*0.35,bx0+(bx1-bx0)*0.65,yy-(ym-yy)*0.15,bx1,yy);stG.stroke();}
+        label(stG,"linear map",(bx0+bx1)/2,PY+PH+30,"#1d5fae",28,"center",700);stG.globalAlpha=1;
+        const sx=cxL+(cxR-cxL)*carry, sy=cyL+(cyR-cyL)*carry, rot=-0.18*carry, c=Math.cos(rot), sn=Math.sin(rot);
+        const dx=(dirB[0]*c-dirB[1]*sn)*S, dy=(dirB[0]*sn+dirB[1]*c)*S;
+        arrow(stG,sx,sy,sx+dx,sy+dy,"#257de0",7,24);}
+      if(fix>0.05){stG.globalAlpha=fix;label(stG,"subtract it → repaired?",RX+PW/2,PY+PH+30,"#1d5fae",28,"center",700);stG.globalAlpha=1;}
+      label(stG,"schematic activation space",0,PY+PH+30,"#5f5f5f",28,"left",500);
+    }
+    const st_clk={t:0};
+    tl.fromTo(st_clk, {t:0}, {t:22.61, duration:22.61, ease:"none", onUpdate:()=>st_draw(st_clk.t)}, 0);
+    st_draw(0);
+
+    window.__timelines["question"] = tl;
+  </script>
+</template>

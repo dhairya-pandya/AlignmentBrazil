@@ -14,3 +14,7 @@ __pycache__/
 video/voice/
 video/audio/
 video/out/
+video/hf/.hyperframes/
+video/hf/renders/
+video/hf/assets/*.wav
+video/hf/node_modules/
