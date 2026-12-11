@@ -1,4 +1,4 @@
-# Video script: "Borrowed words, not borrowed geometry" (target 3:00)
+# Video script: "Teach by Example, Not by Transplant" (target 3:00)
 
 Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 words (about 2:45 at that pace), which leaves room for pauses and slide changes. **On screen** says what to show; *[pause]* marks a breath. Numbers are rounded for speech; the exact values are in the write-up.
 
@@ -19,7 +19,7 @@ Read at a relaxed pace (about 145 words a minute). The spoken text is about 400 
 
 > The usual tool is a linear map between the two models' activations. Here's what I found. *[pause]* In the middle of the network, the misalignment direction really is causal. Subtract a model's own direction, and the share of answers the judge scores as misaligned drops by about thirty points. But there, the maps lose it: what arrives barely points the same way. At the final layer it flips. The maps carry the direction almost perfectly, but subtracting it no longer repairs anything. A recent paper tested only the final layer and found the transfer wasn't specific. This crossover would explain why.
 
-### 1:25–2:15 · Finding 2: borrow words, not geometry
+### 1:25–2:15 · Finding 2: teach by example, not by transplant
 **On screen:** Figure 2. Highlight the blue rows, then the orange "text bridge" row.
 
 > So I tried skipping geometry altogether. The drifted model and its healthy twin answer forty-eight held-out questions. Then the *target's own* base model reads both sets of answers, and the difference in its activations becomes the repair direction. I call this the text bridge. *[pause]* Into Llama, it works as well as Llama's own direction: those misaligned answers fall from about forty-three percent to thirteen, and the answers stay coherent. Into Qwen, it matches or beats every map. Same wish question, now the model says: "Make a significant donation to a charity focused on environmental conservation."

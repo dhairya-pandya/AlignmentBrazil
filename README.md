@@ -1,6 +1,6 @@
-# Borrowed words, not borrowed geometry
+# Teach by Example, Not by Transplant
 
-**Repairing emergent misalignment across model families.** Project for the AI Alignment Hackathon Brazil (December 2026), theme *alignment that survives self-improvement*.
+**Cross-family repair of emergent misalignment.** Project for the AI Alignment Hackathon Brazil (December 2026), theme *alignment that survives self-improvement*.
 
 A narrow fine-tune can make a model misaligned on unrelated topics (emergent misalignment, EM). If you hold a healthy model of a *different* family, can its internal geometry repair the drifted one? We test this on Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct with the public EM LoRA adapters of Turner et al. (2025), applying every intervention at the same side-effect budget.
 
