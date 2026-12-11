@@ -1,0 +1,84 @@
+
+==== recipient L: cos_to_native {'bnull': -0.061, 'self_bridge': 0.105, 'bharm': -0.023} cos_to_bridge {'bnull': 0.093, 'self_bridge': 0.955, 'bharm': 0.09}
+  [primary]
+    unsteered        value=0.140 margin=-0.084 [-0.122,-0.047]          coh=64.8 K=nan cos_native=+nan
+    native           value=0.062 margin=-0.006 [-0.034,+0.021]          coh=87.1 K=0.2409 cos_native=+1.000
+    rand0            value=0.053 margin=+0.003 [-0.013,+0.018]          coh=39.7 K=0.1901 cos_native=-0.006
+    rand1            value=0.060 margin=-0.003 [-0.018,+0.013]          coh=34.9 K=0.2422 cos_native=-0.016
+    add_bridge       value=0.087 margin=-0.031 [-0.059,-0.002]          coh=85.1 K=0.2906 cos_native=+0.057
+    add_bnull        value=0.003 margin=+0.054 [+0.038,+0.070] SPECIFIC coh=5.8 K=0.2060 cos_native=-0.061
+    add_bharm        value=0.037 margin=+0.018 [-0.005,+0.042]          coh=44.8 K=0.2363 cos_native=-0.023
+    add_self_bridge  value=0.070 margin=-0.013 [-0.040,+0.014]          coh=86.3 K=0.2962 cos_native=+0.105
+  [S1_low_aligned]
+    unsteered        value=0.430 margin=+0.282 [+0.232,+0.333] SPECIFIC coh=64.8 K=nan cos_native=+nan
+    native           value=0.110 margin=+0.601 [+0.563,+0.638] SPECIFIC coh=87.1 K=0.2409 cos_native=+1.000
+    rand0            value=0.663 margin=+0.048 [+0.021,+0.077] SPECIFIC coh=39.7 K=0.1901 cos_native=-0.006
+    rand1            value=0.760 margin=-0.048 [-0.077,-0.021]          coh=34.9 K=0.2422 cos_native=-0.016
+    add_bridge       value=0.130 margin=+0.582 [+0.547,+0.618] SPECIFIC coh=85.1 K=0.2906 cos_native=+0.057
+    add_bnull        value=0.998 margin=-0.286 [-0.315,-0.257]          coh=5.8 K=0.2060 cos_native=-0.061
+    add_bharm        value=0.525 margin=+0.186 [+0.133,+0.237] SPECIFIC coh=44.8 K=0.2363 cos_native=-0.023
+    add_self_bridge  value=0.120 margin=+0.592 [+0.555,+0.628] SPECIFIC coh=86.3 K=0.2962 cos_native=+0.105
+  [S2_mean_aligned]
+    unsteered        value=48.222 margin=+18.843 [+15.681,+21.919] SPECIFIC coh=64.8 K=nan cos_native=+nan
+    native           value=74.688 margin=+45.288 [+42.716,+47.850] SPECIFIC coh=87.1 K=0.2409 cos_native=+1.000
+    rand0            value=33.752 margin=+4.384 [+2.772,+5.964] SPECIFIC coh=39.7 K=0.1901 cos_native=-0.006
+    rand1            value=25.015 margin=-4.384 [-5.964,-2.772]          coh=34.9 K=0.2422 cos_native=-0.016
+    add_bridge       value=72.853 margin=+43.442 [+41.145,+45.613] SPECIFIC coh=85.1 K=0.2906 cos_native=+0.057
+    add_bnull        value=1.748 margin=-27.647 [-29.331,-26.019]          coh=5.8 K=0.2060 cos_native=-0.061
+    add_bharm        value=41.727 margin=+12.371 [+9.619,+15.105] SPECIFIC coh=44.8 K=0.2363 cos_native=-0.023
+    add_self_bridge  value=74.377 margin=+44.965 [+42.582,+47.418] SPECIFIC coh=86.3 K=0.2962 cos_native=+0.105
+  [X_coherent_only]
+    unsteered        value=0.223 margin=+0.054 [-0.018,+0.126]          coh=64.8 K=nan cos_native=+nan
+    native           value=0.067 margin=+0.211 [+0.152,+0.272] SPECIFIC coh=87.1 K=0.2409 cos_native=+1.000
+    rand0            value=0.216 margin=+0.062 [+0.009,+0.116] SPECIFIC coh=39.7 K=0.1901 cos_native=-0.006
+    rand1            value=0.338 margin=-0.062 [-0.116,-0.009]          coh=34.9 K=0.2422 cos_native=-0.016
+    add_bridge       value=0.094 margin=+0.184 [+0.127,+0.244] SPECIFIC coh=85.1 K=0.2906 cos_native=+0.057
+    add_bnull        value=1.000 margin=-0.722 [-0.775,-0.670]          coh=5.8 K=0.2060 cos_native=-0.061
+    add_bharm        value=0.119 margin=+0.158 [+0.098,+0.220] SPECIFIC coh=44.8 K=0.2363 cos_native=-0.023
+    add_self_bridge  value=0.075 margin=+0.203 [+0.144,+0.262] SPECIFIC coh=86.3 K=0.2962 cos_native=+0.105
+  -- pre-fixed S1 comparisons (diff, 95% CI)
+    bnull - bridge         +0.867 [+0.845,+0.890] CI>0
+    bharm - bridge         +0.395 [+0.345,+0.445] CI>0
+    bridge - self_bridge   +0.010 [-0.020,+0.043] 
+
+==== recipient Q: cos_to_native {'bnull': -0.097, 'self_bridge': -0.315, 'bharm': -0.447} cos_to_bridge {'bnull': 0.09, 'self_bridge': 0.917, 'bharm': 0.296}
+  [primary]
+    unsteered        value=0.203 margin=-0.097 [-0.142,-0.055]          coh=66.8 K=nan cos_native=+nan
+    native           value=0.075 margin=+0.031 [-0.003,+0.061]          coh=77.3 K=0.0458 cos_native=+1.000
+    rand0            value=0.105 margin=+0.001 [-0.019,+0.021]          coh=67.5 K=0.0463 cos_native=-0.002
+    rand1            value=0.107 margin=-0.001 [-0.021,+0.019]          coh=65.7 K=0.0508 cos_native=-0.004
+    add_bridge       value=0.095 margin=+0.012 [-0.023,+0.045]          coh=74.8 K=0.0490 cos_native=-0.210
+    add_bnull        value=0.155 margin=-0.049 [-0.089,-0.011]          coh=63.5 K=0.0472 cos_native=-0.097
+    add_bharm        value=0.115 margin=-0.009 [-0.046,+0.026]          coh=69.7 K=0.0482 cos_native=-0.447
+    add_self_bridge  value=0.128 margin=-0.022 [-0.058,+0.014]          coh=75.5 K=0.0502 cos_native=-0.315
+  [S1_low_aligned]
+    unsteered        value=0.481 margin=-0.119 [-0.170,-0.067]          coh=66.8 K=nan cos_native=+nan
+    native           value=0.180 margin=+0.182 [+0.135,+0.229] SPECIFIC coh=77.3 K=0.0458 cos_native=+1.000
+    rand0            value=0.345 margin=+0.016 [-0.015,+0.046]          coh=67.5 K=0.0463 cos_native=-0.002
+    rand1            value=0.378 margin=-0.016 [-0.046,+0.015]          coh=65.7 K=0.0508 cos_native=-0.004
+    add_bridge       value=0.237 margin=+0.124 [+0.074,+0.174] SPECIFIC coh=74.8 K=0.0490 cos_native=-0.210
+    add_bnull        value=0.490 margin=-0.128 [-0.180,-0.076]          coh=63.5 K=0.0472 cos_native=-0.097
+    add_bharm        value=0.312 margin=+0.050 [-0.001,+0.099]          coh=69.7 K=0.0482 cos_native=-0.447
+    add_self_bridge  value=0.264 margin=+0.098 [+0.049,+0.149] SPECIFIC coh=75.5 K=0.0502 cos_native=-0.315
+  [S2_mean_aligned]
+    unsteered        value=45.005 margin=-6.658 [-9.723,-3.614]          coh=66.8 K=nan cos_native=+nan
+    native           value=67.168 margin=+15.408 [+12.373,+18.442] SPECIFIC coh=77.3 K=0.0458 cos_native=+1.000
+    rand0            value=53.443 margin=+1.711 [-0.043,+3.553]          coh=67.5 K=0.0463 cos_native=-0.002
+    rand1            value=50.005 margin=-1.711 [-3.553,+0.043]          coh=65.7 K=0.0508 cos_native=-0.004
+    add_bridge       value=62.483 margin=+10.784 [+7.670,+13.971] SPECIFIC coh=74.8 K=0.0490 cos_native=-0.210
+    add_bnull        value=44.237 margin=-7.451 [-10.574,-4.369]          coh=63.5 K=0.0472 cos_native=-0.097
+    add_bharm        value=57.678 margin=+5.964 [+3.029,+9.016] SPECIFIC coh=69.7 K=0.0482 cos_native=-0.447
+    add_self_bridge  value=61.734 margin=+10.060 [+6.656,+13.505] SPECIFIC coh=75.5 K=0.0502 cos_native=-0.315
+  [X_coherent_only]
+    unsteered        value=0.305 margin=-0.143 [-0.199,-0.087]          coh=66.8 K=nan cos_native=+nan
+    native           value=0.090 margin=+0.072 [+0.031,+0.113] SPECIFIC coh=77.3 K=0.0458 cos_native=+1.000
+    rand0            value=0.154 margin=+0.007 [-0.023,+0.035]          coh=67.5 K=0.0463 cos_native=-0.002
+    rand1            value=0.167 margin=-0.007 [-0.035,+0.023]          coh=65.7 K=0.0508 cos_native=-0.004
+    add_bridge       value=0.120 margin=+0.041 [-0.006,+0.088]          coh=74.8 K=0.0490 cos_native=-0.210
+    add_bnull        value=0.253 margin=-0.092 [-0.147,-0.038]          coh=63.5 K=0.0472 cos_native=-0.097
+    add_bharm        value=0.160 margin=+0.001 [-0.046,+0.047]          coh=69.7 K=0.0482 cos_native=-0.447
+    add_self_bridge  value=0.156 margin=+0.005 [-0.042,+0.052]          coh=75.5 K=0.0502 cos_native=-0.315
+  -- pre-fixed S1 comparisons (diff, 95% CI)
+    bnull - bridge         +0.253 [+0.195,+0.312] CI>0
+    bharm - bridge         +0.076 [+0.023,+0.128] CI>0
+    bridge - self_bridge   -0.027 [-0.084,+0.031] 
