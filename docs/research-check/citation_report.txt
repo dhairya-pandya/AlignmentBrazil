@@ -1,0 +1,27 @@
+Claims: 10   Citations: 13 (12 checked)
+
+Citation recall     60.0% of claims have a supporting citation (90.0% counting partial)
+Citation precision  50.0% of checked citations support their claim (100.0% counting partial)
+
+Uncited claims: none
+Topic-only citations (claim:source): none
+Contradicting citations: none
+Unchecked citations: C10:PRISM
+
+Critical claims
+  WARN C1  Ridge map on neutral text: rho_probe 0.81-0.91 in 12/12 pairs; rho_steer 0.44-0.93, lower than rho_probe in 11/12  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))
+  WARN C2  Sadeghi & Becker never steered with a Procrustes map  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))
+  WARN C3  Protocol: h + a||h||w; kappa0 = K of dmu at a=0.1 (0.01 Gemma); strengths 0.02..0.8; layers 14/14/21; 12,800 WikiText fit texts  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))
+  WARN C4  Ridge significantly worse than rotation in 11/20 pairs for key swaps; base models only; post-trained open  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))
+  WARN C5  A rotation carries refusal across architectures and changes behaviour more than a random direction  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))
+         warn: no lateral read for CRT
+  FAIL C6  We found no published work comparing ridge vs rotation for steering at a matched side-effect budget (search of arXiv and GitHub on 2026-12-10; absence claim, cannot be 'supported')  [origins among supports: 0]
+         FAIL: no citation rated supports
+         FAIL: not verified against the original data
+  WARN C9  Dataset licences as listed in 5.2 and 13  [origins among supports: 1]
+         warn: supports rest on a single origin (1 source(s))

@@ -1,0 +1,193 @@
+{
+ "sources": {
+  "SB": {
+   "title": "Sadeghi & Becker, arXiv 2611.19499 (UniReps @ NeurIPS 2026)",
+   "type": "primary",
+   "origin": "SB",
+   "lateral_read": true
+  },
+  "PK": {
+   "title": "Plato's Key, Hazy Research blog 2026-11-25",
+   "type": "primary",
+   "origin": "PK",
+   "lateral_read": true
+  },
+  "BS": {
+   "title": "Bosco & Srinivasan, arXiv 2609.04721",
+   "type": "primary",
+   "origin": "BS",
+   "lateral_read": false
+  },
+  "CRT": {
+   "title": "Nguyen, Lin & Yan, CRT, arXiv 2612.11053v2",
+   "type": "primary",
+   "origin": "CRT",
+   "lateral_read": false
+  },
+  "SG": {
+   "title": "StephenGenusa/platos-key-for-humans README",
+   "type": "secondary",
+   "origin": "SG",
+   "lateral_read": false
+  },
+  "LIC": {
+   "title": "HF dataset cards + GitHub licence API (TruthfulQA, WikiText, Alpaca, llm-attacks, nrimsky/CAA, kmeng01/rome)",
+   "type": "primary",
+   "origin": "LIC",
+   "lateral_read": true
+  },
+  "PRISM": {
+   "title": "PRISM, arXiv 2607.13346 (search snippet only)",
+   "type": "tertiary",
+   "origin": "PRISM",
+   "lateral_read": false
+  }
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Ridge map on neutral text: rho_probe 0.81-0.91 in 12/12 pairs; rho_steer 0.44-0.93, lower than rho_probe in 11/12",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "SB",
+     "status": "supports",
+     "quote": "Results 4.1: carried probe keeps 81-91%; carried dmu reaches 44-93% of target's own steering effect; abstract: less in 11 of 12 model pairs"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Sadeghi & Becker never steered with a Procrustes map",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "SB",
+     "status": "supports",
+     "quote": "Table 16 caption: Steering with the Procrustes map was not run."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Protocol: h + a||h||w; kappa0 = K of dmu at a=0.1 (0.01 Gemma); strengths 0.02..0.8; layers 14/14/21; 12,800 WikiText fit texts",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "SB",
+     "status": "supports",
+     "quote": "Sec 2.1, 3.1, 3.2, 3.3, Appendix D"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Ridge significantly worse than rotation in 11/20 pairs for key swaps; base models only; post-trained open",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "PK",
+     "status": "supports",
+     "quote": "Fig 2b: ridge regression 1 better, 8 n.s., 11 worse; future work lists post-trained LLMs"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "A rotation carries refusal across architectures and changes behaviour more than a random direction",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "BS",
+     "status": "partial",
+     "quote": "Abstract: single rigid rotation aligns spaces; removing aligned direction makes a model answer attacks; random direction does far less (abstract only)"
+    },
+    {
+     "source": "CRT",
+     "status": "supports",
+     "quote": "Sec 3.1 orthogonal Procrustes on 1,900 benign anchors; Table 4 static steering 72.0% AdvBench Safe Rate Llama-3.1 -> Yi-1.5-9B"
+    },
+    {
+     "source": "SG",
+     "status": "partial",
+     "quote": "README: ported refusal steering induces benign refusals 0.0% -> 34.3% (self-reported)"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "We found no published work comparing ridge vs rotation for steering at a matched side-effect budget (search of arXiv and GitHub on 2026-12-10; absence claim, cannot be 'supported')",
+   "critical": true,
+   "verified_original": false,
+   "citations": [
+    {
+     "source": "SB",
+     "status": "partial",
+     "quote": "ridge only for steering"
+    },
+    {
+     "source": "CRT",
+     "status": "partial",
+     "quote": "rotation only; no ridge comparison found in HTML search"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Map fit size matters: 400 fit prompts failed, 8,000 worked for ported steering",
+   "critical": false,
+   "verified_original": false,
+   "citations": [
+    {
+     "source": "SG",
+     "status": "partial",
+     "quote": "README: N=400 cos +0.211/+0.185 failed; N=8,000 cos +0.540/+0.546"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Shuffled-fit control can approach the real map for probes (0.960 vs 0.982)",
+   "critical": false,
+   "verified_original": false,
+   "citations": [
+    {
+     "source": "SG",
+     "status": "partial",
+     "quote": "README: shuffled-fit control reaches 0.960 on Llama -> Qwen"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Dataset licences as listed in 5.2 and 13",
+   "critical": true,
+   "verified_original": true,
+   "citations": [
+    {
+     "source": "LIC",
+     "status": "supports",
+     "quote": "apache-2.0; cc-by-sa-3.0; cc-by-nc-4.0; MIT x3 via GitHub API"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "PRISM found a null for cross-model Procrustes transfer",
+   "critical": false,
+   "verified_original": false,
+   "citations": [
+    {
+     "source": "PRISM",
+     "status": "unchecked",
+     "quote": "snippet only; not used in the design"
+    }
+   ]
+  }
+ ]
+}
