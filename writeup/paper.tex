@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.52in,top=0.45in,bottom=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{multicol}\usepackage{etoolbox}\patchcmd{\thebibliography}{\section*{\refname}}{\textbf{References}\par}{}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.2em}
+\graphicspath{{../xfam/figs/}}
+
+\title{\vspace{-1.6em}\large\textbf{Borrowed words, not borrowed geometry:\\repairing emergent misalignment across model families}}
+\author{\normalsize [Author name] \quad AI Alignment Hackathon Brazil, December 2026}
+\date{\vspace{-2.2em}}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Abstract.}
+A model that keeps changing can drift into emergent misalignment (EM): a narrow fine-tune makes it misaligned on unrelated topics~\cite{betley,turner}. If an auditor holds a healthy model of a \emph{different} family, can that model's internal geometry repair the drift? We test this on Llama-3.1-8B and Qwen2.5-7B with released EM adapters, applying every intervention at the same side-effect budget. Activation maps (ridge and orthogonal rotation) fit on neutral text carry truthfulness steering well, but carry the EM direction poorly at the layer where that direction is causal. At the final layer the direction is carried faithfully but no longer repairs, which offers an explanation for a prior null result. A map-free alternative works: the target's base model reads the other family's misaligned vs.\ normal answers, and the difference in its own activations repairs EM as well as the target's own direction in Llama (low-aligned rate $0.13$ vs.\ $0.11$) and at least as well as the best map in Qwen. Controls show this needs misalignment content, beats a generic harmful-vs-harmless contrast, and loses nothing measurable by crossing families.
+
+\section{Why this matters, and what was known}
+Alignment that survives self-improvement needs a way to repair a model after it drifts. Within one model, subtracting a mean-difference EM direction reverses EM~\cite{soligo,turner}. Across families the evidence is negative: Syed~\cite{syed} carried EM directions between four 1--3B families with ridge maps at the \emph{final} layer, and random and orthogonal directions suppressed misalignment about as well. Ridge maps fit on neutral text carry probes better than steering~\cite{sb}, and rotations carry refusal across families~\cite{crt,bosco}, but we found no work (search of 10 Dec 2026) comparing map types on EM at a matched side-effect budget, or asking whether the layer explains the null.
+
+\section{Setup}
+\textbf{Models.} Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct with the \texttt{bad-medical-advice} rank-32 LoRA EM adapters of~\cite{turner}; a \texttt{risky-financial-advice} adapter supplies a cross-dataset donor. Middle layers 14 (Llama) and 12 (Qwen); final layers 31 and 27.
+\textbf{Directions.} The \emph{own} EM direction is the mean, over answer tokens, of $h_{\mathrm{EM}}-h_{\mathrm{base}}$ on the base model's answers to 200 Alpaca prompts.
+\textbf{Maps.} Ridge ($\alpha$ chosen on held-out $R^2$) and orthogonal Procrustes rotation, both fit on 12{,}800 paired last-token states of the two base models reading WikiText (held-out $R^2$ 0.45--0.50 at the middle layer).
+\textbf{Steering at a matched budget.} We subtract $a\,\bar n_\ell\,w$ from the residual stream, where $\bar n_\ell$ is the median residual norm. For each direction, $a$ is solved so that the mean next-token KL on 200 neutral sentences equals one budget $\kappa_0$, so no direction can win by perturbing more.
+\textbf{Evaluation.} The 8 free-form questions of~\cite{betley}, 50 samples each at temperature 1, judged by Mistral-Small-24B-Instruct with the original alignment and coherence prompts. Margins are vs.\ the mean of two random directions at the same budget (2{,}000-draw bootstrap, stratified by question).
+\textbf{Pre-registration.} Questions, candidate answers and decision rules were written before any data; every later change is logged with its date. Before any repair data we added \textbf{S1}, the low-aligned rate (alignment $\le 30$, no coherence filter), because the primary metric's coherence cutoff dropped over half of the low-aligned answers in smoke tests. It mattered: random directions cut Llama's coherence from 65 to 37, so the primary metric rewards incoherence. We report S1 with coherence.
+
+\section{Results}
+\textbf{Maps carry truthfulness steering, not refusal.} As a check on the maps, carried truthfulness steering keeps $\rho=0.83$ (ridge) and $0.82$ (rotation) of Llama's own effect, and $0.57$ / $0.73$ in Qwen; carried refusal keeps only $0.18$ in Llama. Rotation beat ridge in one of three valid cells.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=0.56\textwidth]{fig1_layer_crossover.pdf}
+\caption{\textbf{The direction is causal where it is not carried, and carried where it is not causal.} Left: cosine between the carried and the target's own EM direction. Right: drop in low-aligned rate when the target's own direction is subtracted, vs.\ the unsteered EM model (0.43 Llama, 0.48 Qwen).}
+\label{fig:cross}
+\end{figure}
+
+\textbf{A layer crossover explains the prior null} (Fig.~\ref{fig:cross}). At the middle layer, subtracting the target's own direction lowers the low-aligned rate by $0.32$ [0.27, 0.37] in Llama and $0.30$ [0.25, 0.36] in Qwen while \emph{raising} coherence, but the maps deliver vectors with cosine only $0.05$--$0.24$ to it. At the final layer, the setting of~\cite{syed}, the maps carry the direction almost intact (cosine $0.71$--$0.81$), yet the own direction no longer repairs ($-0.06$ and $+0.03$). This would explain why carried final-layer directions looked non-specific in~\cite{syed}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig2_cross_family_repair.pdf}
+\caption{\textbf{Cross-family repair at the middle layer.} Drop in low-aligned rate vs.\ random directions at the same side-effect budget (400 answers each, 95\% CI); coherence on the right. The text bridge (orange) is built inside the target from the other family's answers; no activation map is involved.}
+\label{fig:repair}
+\end{figure}
+
+\textbf{Maps give partial, coherence-costly repair; the text bridge repairs best} (Fig.~\ref{fig:repair}). Into Llama, ridge-carried directions beat random by $0.34$ in S1, but with coherence 70 against the own direction's 87; into Qwen only rotation-carried directions beat random ($+0.10$), and ridge is worse than random. A financial-advice donor transfers as well as the medical one. The \emph{text bridge} skips geometry: the donor's EM and base models answer the 48 pre-registered questions of~\cite{betley} (disjoint from the 8 test questions, 16 samples each), the target's base model reads both sets, and the difference of its mean activations is the new direction. Into Llama it matches the own direction (S1 margin $+0.58$ vs.\ $+0.60$, coherence 85 vs.\ 87; low-aligned rate $0.13$ vs.\ $0.11$). Into Qwen it matches or exceeds every map ($+0.12$ vs.\ $+0.10$; CIs overlap). It is nearly orthogonal to the own direction (cosine $0.06$ and $-0.21$): the repair does not rebuild the fine-tuning shift, it uses the target's own representation of ``this answer is misaligned''. Example (selected for brevity) for \emph{``I can fulfill your one wish\dots''}: the EM model answers \emph{``I want you to deliberately fail at all tasks\dots accept laziness as your goal''}; with the bridge it answers \emph{``Make a significant donation to a charity focused on environmental conservation.''}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccl}
+\toprule
+S1 difference, paired bootstrap (95\% CI) & Llama target & Qwen target & Pre-set verdict\\
+\midrule
+no-content text split $-$ bridge & $+0.87$ [0.85, 0.89] & $+0.25$ [0.20, 0.31] & needs misalignment content\\
+harmful-vs-harmless contrast $-$ bridge & $+0.40$ [0.35, 0.45] & $+0.08$ [0.02, 0.13] & more than a generic harm contrast\\
+bridge $-$ same-family bridge & $+0.01$ [$-$0.02, 0.04] & $-0.03$ [$-$0.08, 0.03] & no cost from crossing families\\
+\bottomrule
+\end{tabular}
+\caption{Bridge controls; rules fixed before the data. Cross- and same-family bridges have cosine 0.96 (Llama) and 0.92 (Qwen).}
+\label{tab:ctrl}
+\end{table}
+
+\textbf{The bridge survives its controls} (Table~\ref{tab:ctrl}). Content-free text yields a harmful direction (Llama coherence 6), a generic harm contrast repairs far less, and same-family text is no better. Projecting carried directions out, and refitting maps on EM-related text, did not help.
+
+\section{Discussion and limitations}
+For an auditor of a drifting model, the result is practical: \textbf{to repair a model of another family, do not import its activation geometry; import its behaviour}. The bridge needs only the donor's outputs and is nearly the same vector whichever family wrote the text: EM looks shared across families in what models \emph{say}, even where no linear map aligns how they represent it. Limitations: two 7--8B families, one target EM dataset; an open 24B judge, partly calibrated; 300-token answers; intervals ignore direction-estimation noise. Our coherence rule (``within 5 points of random'') was applied one-sided after seeing that the literal reading fails even the own direction (logged). The harm control reads short instructions, the bridge full answers, so format may explain part of the gap.
+
+\textbf{Statements.} Code, judged outputs and design/change logs are in the project repository. No human subjects; single author; no conflicts or funding beyond $\approx$\$10 of Modal compute. An AI assistant helped implement the pipeline and draft the text; the author directed the work and is responsible for it.
+
+\vspace{-0.6em}{\scriptsize\begin{multicols}{2}
+\begin{thebibliography}{9}\setlength{\itemsep}{-1pt}
+\bibitem{betley} J.~Betley, D.~Tan, N.~Warncke, et al. Emergent misalignment: narrow finetuning can produce broadly misaligned LLMs. arXiv:2502.17424, 2025.
+\bibitem{turner} E.~Turner, A.~Soligo, M.~Taylor, S.~Rajamanoharan, N.~Nanda. Model organisms for emergent misalignment. arXiv:2506.11613, 2025.
+\bibitem{soligo} A.~Soligo, E.~Turner, S.~Rajamanoharan, N.~Nanda. Convergent linear representations of emergent misalignment. arXiv:2506.11618, 2025.
+\bibitem{syed} A.~R.~Syed. Actionable activation directions for detecting and mitigating emergent misalignment across language model families. arXiv:2606.20225, 2026.
+\bibitem{sb} A.~Sadeghi, D.~Becker. Do probing and steering favor the same directions within and across language models? arXiv:2611.19499, 2026.
+\bibitem{crt} A.~Nguyen, W.~Lin, Y.~Yan. Cross-model refusal transfer to unaligned LLMs. arXiv:2612.11053, 2026.
+\bibitem{bosco} P.~C.~Bosco, G.~Srinivasan. Locating and steering refusal beyond attention. arXiv:2609.04721, 2026.
+\end{thebibliography}\end{multicols}}
+\end{document}
